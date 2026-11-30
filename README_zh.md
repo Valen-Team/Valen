@@ -9,6 +9,7 @@
   <a href="https://huggingface.co/Valen-Team"><img src="https://img.shields.io/badge/Valen--Decision--1.5-0.8%2F2%2F4%2F9%2F27B-3964FE?style=flat&amp;labelColor=1E232C" alt="Valen-Decision-1.5: 0.8/2/4/9/27B"></a>
   <a href="https://huggingface.co/spaces/Valen-Team/Valen-API"><img src="https://img.shields.io/badge/Playground-%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-3964FE?style=flat&amp;labelColor=1E232C" alt="Playground：在线体验"></a>
   <a href="https://huggingface.co/datasets/Valen-Team/VisualDecisionBench"><img src="https://img.shields.io/badge/Dataset-VisualDecisionBench-3964FE?style=flat&amp;labelColor=1E232C" alt="VisualDecisionBench"></a>
+  <a href="https://discord.gg/TcVX8ks7bw"><img src="https://img.shields.io/badge/Discord-%E5%8A%A0%E5%85%A5%E4%BA%A4%E6%B5%81-3964FE?style=flat&amp;logo=discord&amp;logoColor=white&amp;labelColor=1E232C" alt="Discord：加入交流"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-555555?style=flat&amp;labelColor=1E232C" alt="Apache 2.0"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10%2B-555555?style=flat&amp;labelColor=1E232C" alt="Python 3.10+"></a>
 </p>
@@ -555,7 +556,7 @@ python -m evaluation.visualdecisionbench.evaluate \
 
 欢迎一起改进 Valen。你可以通过 [Issues](https://github.com/Valen-Team/Valen/issues) 反馈问题、分享应用场景和实验结果，也可以提交 [Pull Requests](https://github.com/Valen-Team/Valen/pulls) 改进代码与文档、补充训练数据或评测任务。积极为 Valen 作出贡献的开发者有机会加入核心开发团队。
 
-欢迎扫描下方二维码加入 Valen 微信群，一起讨论项目、交流使用体验和实验结果。
+欢迎加入 [Valen Team Discord](https://discord.gg/TcVX8ks7bw) 与维护者和其他用户交流，也可以扫描下方二维码加入 Valen 微信群，一起讨论项目、交流使用体验和实验结果。
 
 <p align="center">
   <img src="assets/figures/wechat_1116.jpg" alt="Valen 微信讨论群二维码" width="240">
