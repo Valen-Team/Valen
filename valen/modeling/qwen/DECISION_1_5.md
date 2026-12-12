@@ -47,6 +47,10 @@ that field existed derive it from the same two settings rather than assuming a d
 
 ## Block-structured full attention / 分块全注意力
 
+We adapted the block-bidirectional mask from [Base Labs' Mammoth-1 and Elephant-1](https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models) following [John1231983's suggestion in #40](https://github.com/Valen-Team/Valen/issues/40).
+
+我们采纳了 [John1231983 在 #40 中的建议](https://github.com/Valen-Team/Valen/issues/40)，参考 [Base Labs 的 Mammoth-1 和 Elephant-1](https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models) 适配了分块双向掩码。
+
 `full_attention_mask` selects the mask. It applies **only to the full-attention layers**; the linear
 attention layers stay causal. Block boundaries travel as backbone kwargs, so gradient checkpointing
 recomputes with the same structure and nothing depends on global state.
@@ -54,11 +58,11 @@ recomputes with the same structure and nothing depends on global state.
 `full_attention_mask` 选择掩码，**只作用于 full-attention 层**，线性注意力层保持因果。块边界通过
 backbone kwargs 传入，梯度重算时结构一致，不依赖全局状态。
 
-Each row has a shared prefix `[0, p)` — the compiler's `context_span`, i.e. the state — which is
+For the four noncausal masks, each row has a shared prefix `[0, p)` (the compiler's `context_span`) which is
 bidirectional internally and never attends to the question region, so prefix KV stays shareable
 across questions.
 
-每行有一个共享前缀 `[0, p)`（编译器的 `context_span`，即 state），前缀内部双向且永不看到题目区，
+四种非因果掩码的每行都有一个共享前缀 `[0, p)`（编译器的 `context_span`，即 state），前缀内部双向且永不看到题目区，
 因此前缀 KV 仍可在多题间共享。
 
 | `full_attention_mask` | Question region / 题目区 |
@@ -67,7 +71,7 @@ across questions.
 | `prefix_lm` | Causal, sees the full prefix / 因果，可见完整前缀 |
 | `block_bidirectional` | One block, bidirectional inside, sees the full prefix / 整体一块，块内双向 |
 | `question_blocks` | One block per question: prefix, shared glue and itself / 每题一块：前缀、公共胶水与本题 |
-| `bbox_blocks` | Localization questions isolated; decision questions share one block / 定位题隔离，决策题共用一块 |
+| `bbox_blocks` | Non-box questions use block 1. Box questions keep their 1-based question index, so a box in position 1 shares block 1. / 非定位题使用块 1，定位题保留从 1 开始的原题号。因此首题若为定位题，会与非定位题共享块 1。 |
 
 Segment ids come from the `shared_state` compiler: prefix `-1`, shared glue `0`, padding `-2`,
 questions `1, 2, …`. `question_blocks` and `bbox_blocks` therefore require `qwen_execution=shared_state`.
