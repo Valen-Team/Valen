@@ -7,6 +7,8 @@
 
 <p align="center">
   <a href="https://huggingface.co/Valen-Team"><img src="https://img.shields.io/badge/Valen--Decision--1.5-0.8%2F2%2F4%2F9%2F27B-3964FE?style=flat&amp;labelColor=1E232C" alt="Valen-Decision-1.5: 0.8/2/4/9/27B"></a>
+  <a href="https://arxiv.org/abs/2612.19976"><img src="https://img.shields.io/badge/arXiv-2612.19976-B31B1B?style=flat&amp;logo=arxiv&amp;logoColor=white&amp;labelColor=1E232C" alt="arXiv:2612.19976"></a>
+  <a href="https://huggingface.co/papers/2612.19976"><img src="https://img.shields.io/badge/HF_Daily_Paper-2612.19976-FFD21E?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face Daily Paper: 2612.19976"></a>
   <a href="https://huggingface.co/spaces/Valen-Team/Valen-API"><img src="https://img.shields.io/badge/Playground-%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-3964FE?style=flat&amp;labelColor=1E232C" alt="Playground：在线体验"></a>
   <a href="https://huggingface.co/datasets/Valen-Team/VisualDecisionBench"><img src="https://img.shields.io/badge/Dataset-VisualDecisionBench-3964FE?style=flat&amp;labelColor=1E232C" alt="VisualDecisionBench"></a>
   <a href="https://discord.gg/TcVX8ks7bw"><img src="https://img.shields.io/badge/Discord-%E5%8A%A0%E5%85%A5%E4%BA%A4%E6%B5%81-3964FE?style=flat&amp;logo=discord&amp;logoColor=white&amp;labelColor=1E232C" alt="Discord：加入交流"></a>
@@ -16,7 +18,7 @@
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong><br>
-  <a href="https://valen-team.github.io/zh-Hans/">在线体验</a> · <a href="https://huggingface.co/spaces/Valen-Team/Valen-API">Playground</a> · <a href="https://valen-team.github.io/zh-Hans/docs/">文档</a> · <a href="https://valen-team.github.io/zh-Hans/docs/valen/api/">API</a> · <a href="https://github.com/Valen-Team/skills">Agent skill</a> · <a href="https://huggingface.co/Valen-Team">Hugging Face</a>
+  <a href="https://arxiv.org/abs/2612.19976">技术报告</a> · <a href="https://huggingface.co/papers/2612.19976">HF Paper</a> · <a href="https://valen-team.github.io/zh-Hans/">在线体验</a> · <a href="https://huggingface.co/spaces/Valen-Team/Valen-API">Playground</a> · <a href="https://valen-team.github.io/zh-Hans/docs/">文档</a> · <a href="https://valen-team.github.io/zh-Hans/docs/valen/api/">API</a> · <a href="https://github.com/Valen-Team/skills">Agent skill</a> · <a href="https://huggingface.co/Valen-Team">Hugging Face</a>
 </p>
 
 <p align="center">
@@ -24,7 +26,7 @@
 </p>
 
 <p align="center">
-  Valen Team 的更多项目：<a href="https://github.com/Valen-Team/Roller/blob/main/README_zh-CN.md">Roller</a>，面向多模型、多 Harness 的 Agent 轨迹采集框架
+  Valen Team 的更多项目：<a href="https://github.com/Valen-Team/Roller/blob/main/README_zh-CN.md">Roller</a>，面向多模型、多 Harness 的 Agent 轨迹采集框架 · <a href="https://github.com/Valen-Team/open-skydive/blob/main/README.zh-CN.md">Open Skydive</a>，支持语音、OCR 与视觉引导的可打断桌面 Agent
 </p>
 
 <p align="center">
@@ -47,6 +49,7 @@ Valen-Decision（万澜）将视觉感知引入 System One 决策。受 [Jev](ht
 
 ## 最新动态
 
+- **2026-12-12**：发布 [Valen-Decision-1.5 技术报告](https://arxiv.org/abs/2612.19976)（[PDF](https://arxiv.org/pdf/2612.19976) · [Hugging Face Daily Paper](https://huggingface.co/papers/2612.19976)），系统介绍了分块双向注意力与双头架构、0.8B 至 27B 缩放规律、概率校准与视觉定位评测结果。
 - **2026-11-10**：Valen-Decision-1.5 全尺寸（0.8B 至 27B）GGUF 随 [GGUF 运行时 0.2.0](https://github.com/Valen-Team/Valen/releases/tag/gguf-runtime-v0.2.0) 发布；这是 Valen 补丁版 llama.cpp 服务，支持文本与图片输入，并可回答 bbox 问题。见 [GGUF 指南](https://valen-team.github.io/zh-Hans/docs/valen/gguf/)。
 - **2026-11-09**：发布 [Valen-Decision-1.5](https://huggingface.co/Valen-Team)，涵盖 0.8B 到 27B 五种尺寸。我们采纳了 [John1231983 的建议](https://github.com/Valen-Team/Valen/issues/40)，将 [Base Labs 的 Mammoth-1 和 Elephant-1](https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models) 所用的分块双向注意力适配到混合请求中。两个输出头在一次前向传播中返回决策概率和定位框。详见[发布博文](https://valen-team.github.io/zh-Hans/news/valen-decision-1.5/)。
 - **2026-10-29**：[Python SDK](https://github.com/Valen-Team/valen-sdk-python/blob/main/README_zh.md#与大模型对比) 新增 `Valen.llm()`：把同一套问题交给 GPT、Claude 或 Gemini，返回同样的类型化答案，可在自己的代码里直接对比 Valen 与大模型的决策、token 和延迟。
@@ -590,7 +593,8 @@ python -m evaluation.visualdecisionbench.evaluate \
 
 Valen-Decision 是 [Valen Team · 万澜](https://github.com/Valen-Team)的开源项目之一。组织关注快速决策模型、递归自我改进（RSI）与 Agent 智能体。
 
-[Roller](https://github.com/Valen-Team/Roller/blob/main/README_zh-CN.md) 是面向多模型、多 Harness 的 Agent 轨迹采集框架：在一次性 Docker 容器中运行 Claude Code、Codex、OpenClaw 等可调用工具的 Agent，完成 Benchmark 评分并导出 SFT 训练数据。
+- [Roller](https://github.com/Valen-Team/Roller/blob/main/README_zh-CN.md)（[arXiv:2611.40591](https://arxiv.org/abs/2611.40591) · [HF Paper](https://huggingface.co/papers/2611.40591) · [文档](https://valen-team.github.io/zh-Hans/roller/)）是面向多模型、多 Harness 的 Agent 轨迹采集框架：在一次性 Docker 容器中运行 Claude Code、Codex、OpenClaw 等可调用工具的 Agent，完成 Benchmark 评分并导出 SFT 训练数据。
+- [Open Skydive](https://github.com/Valen-Team/open-skydive/blob/main/README.zh-CN.md)（[文档](https://valen-team.github.io/zh-Hans/open-skydive/)）是支持本地语音识别、OCR 与视觉引导的可打断桌面 Agent，可用语音或文字指挥桌面操作，点击前核对位置，移动鼠标随时接管。
 
 <a id="许可与致谢"></a>
 
@@ -604,17 +608,15 @@ Valen-Decision 是 [Valen Team · 万澜](https://github.com/Valen-Team)的开�
 
 ## 引用
 
-如果你在工作中使用 Valen-Decision，请引用本仓库：
+如果你在工作中使用 Valen-Decision，请引用我们的技术报告（[arXiv:2612.19976](https://arxiv.org/abs/2612.19976) · [HF Daily Paper](https://huggingface.co/papers/2612.19976)）：
 
 ```bibtex
-@misc{valen,
-  author       = {{Valen Team}},
-  title        = {Valen-Decision},
-  version      = {0.4.2},
-  howpublished = {GitHub - Valen-Team/Valen: A multimodal System One decision model for text, images and video.},
-  note         = {GitHub repository},
-  year         = {2026},
-  url          = {https://github.com/Valen-Team/Valen}
+@article{valen2026decision15,
+  title   = {Valen-Decision-1.5 Technical Report},
+  author  = {{Valen Team}},
+  journal = {arXiv preprint arXiv:2612.19976},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.19976}
 }
 ```
 

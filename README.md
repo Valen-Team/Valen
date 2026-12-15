@@ -7,6 +7,8 @@
 
 <p align="center">
   <a href="https://huggingface.co/Valen-Team"><img src="https://img.shields.io/badge/Valen--Decision--1.5-0.8%2F2%2F4%2F9%2F27B-3964FE?style=flat&amp;labelColor=1E232C" alt="Valen-Decision-1.5: 0.8/2/4/9/27B"></a>
+  <a href="https://arxiv.org/abs/2612.19976"><img src="https://img.shields.io/badge/arXiv-2612.19976-B31B1B?style=flat&amp;logo=arxiv&amp;logoColor=white&amp;labelColor=1E232C" alt="arXiv:2612.19976"></a>
+  <a href="https://huggingface.co/papers/2612.19976"><img src="https://img.shields.io/badge/HF_Daily_Paper-2612.19976-FFD21E?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face Daily Paper: 2612.19976"></a>
   <a href="https://huggingface.co/spaces/Valen-Team/Valen-API"><img src="https://img.shields.io/badge/Playground-Try_it_online-3964FE?style=flat&amp;labelColor=1E232C" alt="Playground: try it online"></a>
   <a href="https://huggingface.co/datasets/Valen-Team/VisualDecisionBench"><img src="https://img.shields.io/badge/Dataset-VisualDecisionBench-3964FE?style=flat&amp;labelColor=1E232C" alt="VisualDecisionBench"></a>
   <a href="https://discord.gg/TcVX8ks7bw"><img src="https://img.shields.io/badge/Discord-Join_the_chat-3964FE?style=flat&amp;logo=discord&amp;logoColor=white&amp;labelColor=1E232C" alt="Discord: join the chat"></a>
@@ -16,7 +18,7 @@
 
 <p align="center">
   <strong>English</strong> · <a href="README_zh.md">简体中文</a><br>
-  <a href="https://valen-team.github.io/">Try Valen</a> · <a href="https://huggingface.co/spaces/Valen-Team/Valen-API">Playground</a> · <a href="https://valen-team.github.io/docs/">Documentation</a> · <a href="https://valen-team.github.io/docs/valen/api/">API</a> · <a href="https://github.com/Valen-Team/skills">Agent skill</a> · <a href="https://huggingface.co/Valen-Team">Hugging Face</a>
+  <a href="https://arxiv.org/abs/2612.19976">Technical Report</a> · <a href="https://huggingface.co/papers/2612.19976">HF Paper</a> · <a href="https://valen-team.github.io/">Try Valen</a> · <a href="https://huggingface.co/spaces/Valen-Team/Valen-API">Playground</a> · <a href="https://valen-team.github.io/docs/">Documentation</a> · <a href="https://valen-team.github.io/docs/valen/api/">API</a> · <a href="https://github.com/Valen-Team/skills">Agent skill</a> · <a href="https://huggingface.co/Valen-Team">Hugging Face</a>
 </p>
 
 <p align="center">
@@ -24,7 +26,7 @@
 </p>
 
 <p align="center">
-  More from Valen Team: <a href="https://github.com/Valen-Team/Roller">Roller</a>, agent trajectory collection across models and Harnesses
+  More from Valen Team: <a href="https://github.com/Valen-Team/Roller">Roller</a>, agent trajectory collection across models and Harnesses · <a href="https://github.com/Valen-Team/open-skydive">Open Skydive</a>, interruptible desktop agent with speech, OCR and visual guidance
 </p>
 
 <p align="center">
@@ -47,6 +49,7 @@ For a first try, use the [web experience or free API](https://valen-team.github.
 
 ## News
 
+- **2026-12-12**: Published the [Valen-Decision-1.5 Technical Report](https://arxiv.org/abs/2612.19976) ([PDF](https://arxiv.org/pdf/2612.19976) · [Hugging Face Daily Paper](https://huggingface.co/papers/2612.19976)), covering the block-bidirectional dual-head architecture, scaling from 0.8B to 27B, probability calibration and visual grounding results.
 - **2026-11-10**: Valen-Decision-1.5 GGUFs for every size from 0.8B to 27B are available with [GGUF runtime 0.2.0](https://github.com/Valen-Team/Valen/releases/tag/gguf-runtime-v0.2.0), a Valen-patched llama.cpp server that takes text and image input and answers bbox questions. See the [GGUF guide](https://valen-team.github.io/docs/valen/gguf/).
 - **2026-11-09**: Released [Valen-Decision-1.5](https://huggingface.co/Valen-Team) in five sizes from 0.8B to 27B. Following [John1231983's suggestion](https://github.com/Valen-Team/Valen/issues/40), we adapted the block-bidirectional attention used in [Base Labs' Mammoth-1 and Elephant-1](https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models) for mixed requests. Two heads return decision probabilities and bounding boxes in one pass. Read the [release post](https://valen-team.github.io/news/valen-decision-1.5/).
 - **2026-10-29**: The [Python SDK](https://github.com/Valen-Team/valen-sdk-python#compare-with-an-llm) adds `Valen.llm()`: send the same questions to GPT, Claude or Gemini and get the same typed answers back, to compare decisions, tokens and latency with Valen in your own code.
@@ -590,7 +593,8 @@ Join the [Valen Team Discord](https://discord.gg/TcVX8ks7bw) to talk with the ma
 
 Valen-Decision is one of the open-source projects of [Valen Team](https://github.com/Valen-Team), which works on fast decision models, recursive self-improvement (RSI) and agents.
 
-[Roller](https://github.com/Valen-Team/Roller) collects agent trajectories across models and Harnesses. It runs tool-using agents such as Claude Code, Codex and OpenClaw in disposable Docker containers, grades benchmark tasks and exports SFT training data.
+- [Roller](https://github.com/Valen-Team/Roller) ([arXiv:2611.40591](https://arxiv.org/abs/2611.40591) · [HF Paper](https://huggingface.co/papers/2611.40591) · [Docs](https://valen-team.github.io/roller/)) collects agent trajectories across models and Harnesses. It runs tool-using agents such as Claude Code, Codex and OpenClaw in disposable Docker containers, grades benchmark tasks and exports SFT training data.
+- [Open Skydive](https://github.com/Valen-Team/open-skydive) ([Docs](https://valen-team.github.io/open-skydive/)) is an interruptible desktop agent with local speech recognition, OCR and visual guidance. Steer your desktop by voice or text, review clicks before they land, and move the pointer to take over.
 
 <a id="license-and-acknowledgments"></a>
 
@@ -604,17 +608,15 @@ Built on [Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-2B), with the decision in
 
 ## Citation
 
-If you use Valen-Decision in your work, please cite this repository:
+If you use Valen-Decision in your work, please cite our technical report ([arXiv:2612.19976](https://arxiv.org/abs/2612.19976) · [HF Daily Paper](https://huggingface.co/papers/2612.19976)):
 
 ```bibtex
-@misc{valen,
-  author       = {{Valen Team}},
-  title        = {Valen-Decision},
-  version      = {0.4.2},
-  howpublished = {GitHub - Valen-Team/Valen: A multimodal System One decision model for text, images and video.},
-  note         = {GitHub repository},
-  year         = {2026},
-  url          = {https://github.com/Valen-Team/Valen}
+@article{valen2026decision15,
+  title   = {Valen-Decision-1.5 Technical Report},
+  author  = {{Valen Team}},
+  journal = {arXiv preprint arXiv:2612.19976},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.19976}
 }
 ```
 
