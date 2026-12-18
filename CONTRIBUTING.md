@@ -37,7 +37,7 @@ The backend protocol CI runs cross-repository adapter checks; see [.github/workf
 Minor versions mark model releases; patch versions mark code or documentation changes without new weights. To cut a release:
 
 1. In [CHANGELOG.md](CHANGELOG.md), move the `Unreleased` entries under a new version heading with today's date and update the compare links at the bottom.
-2. Set the same version in `pyproject.toml` and in the citation block of both READMEs. Add a line to the News section and keep only the three most recent entries there.
+2. Set the same version in `pyproject.toml` and add an entry to the News section in both READMEs.
 3. Commit, then create an annotated tag and push it with the branch: `git tag -a vX.Y.Z -m "<summary>"` and `git push origin main vX.Y.Z`.
 4. Create the GitHub Release from the tag, using that version's CHANGELOG section as the notes.
 

@@ -10,9 +10,9 @@ Two-stage SFT with Qwen3.5, the Mixer decision head, `shared_state`, and FlashAt
 | 2B | `2b_warmup.json` | `2b_joint.json` | 32 / 131,072 |
 | 4B | `4b_warmup.json` | `4b_joint.json` | 8 / 32,768 |
 
-The recorded runs use **32 GPUs (4 nodes × 8 H200 GPUs)**. `tokens_per_step` is a per-GPU accumulation budget: 32,768 for warmup and 65,536 for joint SFT, giving nominal global budgets of 1,048,576 and 2,097,152 tokens. These budgets count compiled tokens; microbatch limits also account for padding. Each stage runs one epoch; `max_steps` is an upper bound. The warmup dataset is a subset reused in joint SFT.
+The recorded runs use **32 GPUs (4 × 8-GPU nodes)**. `tokens_per_step` is a per-GPU accumulation budget: 32,768 for warmup and 65,536 for joint SFT, giving nominal global budgets of 1,048,576 and 2,097,152 tokens. These budgets count compiled tokens; microbatch limits also account for padding. Each stage runs one epoch; `max_steps` is an upper bound. The warmup dataset is a subset reused in joint SFT.
 
-4B joint SFT uses a smaller microbatch of 8 states and a padded token limit of 32,768 per GPU to reduce peak memory. The completed 4B warmup used 32 / 131,072. The joint accumulation budget remains 65,536 tokens per GPU. **The 4B joint run has not completed when these configs are recorded.**
+4B joint SFT uses a smaller microbatch of 8 states and a padded token limit of 32,768 per GPU to reduce peak memory. The completed 4B warmup used 32 / 131,072. The joint accumulation budget remains 65,536 tokens per GPU.
 
 ## Run
 

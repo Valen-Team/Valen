@@ -43,15 +43,15 @@ python -m evaluation.decision_index pipeline \
   --edition 0.3 \
   --suite-dir data/decision-index/suite-0.3 \
   --engine evaluation.decision_index.engine:ValenEngine \
-  --model Valen-Team/Valen-2B \
+  --model Valen-Team/Valen-Decision-1.5-2B \
   --option device=cuda \
   --option attention=sdpa \
-  --out output/decision-index/0.3/Valen-2B \
+  --out output/decision-index/0.3/Valen-Decision-1.5-2B \
   --compact
 ```
 
 - `--model`：完整模型的本地目录或 Hugging Face 仓库名，支持
-  `Valen-Team/Valen-0.8B`、`Valen-Team/Valen-2B` 和 `Valen-Team/Valen-4B`。
+  `Valen-Team/Valen-Decision-1.5-{0.8B,2B,4B,9B,27B}` 及 `Valen-Team/Valen-{0.8B,2B,4B}`。
   Hub 模型下载到标准 Hugging Face 缓存。
 - `--option revision=<commit>`：固定 Hub 模型版本，默认 `main`。
 - `--option device=cpu` 或 `device=cuda:1`：选择运行设备。
@@ -73,20 +73,20 @@ python -m evaluation.decision_index pipeline \
 
 ```bash
 python -m pip install \
-  "valen-sdk[onnx]==0.2.0" \
+  "valen-sdk[onnx]==0.5.1" \
   "decision-index @ git+https://github.com/apolinario/decision-index.git@f5a6e4fd85fed05e77878dfc4966d0568bfb45ec"
 python -m evaluation.decision_index pipeline \
   --edition 0.3 \
   --suite-dir data/decision-index/suite-0.3 \
   --engine evaluation.decision_index.onnx_engine:ValenONNXEngine \
-  --model Valen-Team/Valen-0.8B-ONNX \
+  --model Valen-Team/Valen-Decision-1.5-0.8B-ONNX \
   --option variant=fp32 \
   --option threads=4 \
-  --out output/decision-index/0.3/Valen-0.8B-ONNX-fp32 \
+  --out output/decision-index/0.3/Valen-Decision-1.5-0.8B-ONNX-fp32 \
   --compact
 ```
 
-`--model` 也可使用 2B、4B ONNX 仓库或本地模型目录。`--option variant=q8-mlp` 选择 CPU MLP 量化版本；`--option threads=4` 设置 CPU 线程数。已有完整缓存时，可加入 `--option offline=true` 禁止下载；`--option revision=<commit>` 固定模型版本。不同模型或变体应使用独立输出目录。
+`--model` 也可使用其他 Valen-Decision-1.5（`2B`、`4B`、`9B`、`27B`）或 1.0（`0.8B`、`2B`、`4B`）ONNX 仓库及本地模型目录。`--option variant=q8-mlp` 选择 CPU MLP 量化版本；`--option threads=4` 设置 CPU 线程数。已有完整缓存时，可加入 `--option offline=true` 禁止下载；`--option revision=<commit>` 固定模型版本。不同模型或变体应使用独立输出目录。
 
 本入口使用原生决策头与 `shared_state`，保留上游问题与候选顺序，不截断候选。它是 CPU 评测适配器；应用内 CUDA、图片/视频与浏览器推理见 [ONNX 与 SDK](https://valen-team.github.io/zh-Hans/docs/valen/onnx/)。
 

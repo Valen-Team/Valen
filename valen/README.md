@@ -4,7 +4,7 @@
 
 | 文件 | 主要对象或函数 | 职责 |
 | --- | --- | --- |
-| [data/schema.py](data/schema.py) | `candidates`、`target_distribution`、`read_jsonl` | 构造三类候选，校验标签，读取记录 |
+| [data/schema.py](data/schema.py) | `candidates`、`target_distribution`、`read_jsonl` | 构造候选与定位框（bbox）规范，校验标签，读取记录 |
 | [data/types.py](data/types.py) | `QuestionSpec` | 两套架构共用的题目、候选和标签元数据 |
 | [data/compilers/qwen.py](data/compilers/qwen.py) | `Compiler`、`CompiledState`、`Question`、`Branch` | Qwen 模板、媒体处理、分支和读取位置 |
 | [data/compilers/dual_encoder.py](data/compilers/dual_encoder.py) | `ParallelCompiler`、`ParallelState` | 独立文本序列、单图预处理和视觉 mask |
@@ -18,7 +18,7 @@
 | [training/rlcd.py](training/rlcd.py) | `RLCDObjective`、`Rollout` | 候选采样、奖励与优势、裁剪损失、固定参考策略和特征复用 |
 | [training/distributed.py](training/distributed.py) | `Distributed`、`epoch_shard`、`synchronize_gradients` | 按 rank 分片、训练参数广播、累积后的梯度求和 |
 | [training/checkpoint.py](training/checkpoint.py) | `capture_rank_state`、`save_checkpoint`、`load_checkpoint` | 可训练参数和各 rank 的优化进度、随机状态 |
-| [evaluation/inference.py](evaluation/inference.py) | `answer`、`predict` | logits 转概率、三类响应、推理 CLI |
+| [evaluation/inference.py](evaluation/inference.py) | `answer`、`predict` | logits / 定位头输出转概率与四类响应（含 `bbox`）、推理 CLI |
 | [evaluation/metrics.py](evaluation/metrics.py) | `question_metrics`、`summarize` | 逐题指标与各维度汇总 |
 | [evaluation/evaluate.py](evaluation/evaluate.py) | `run` | 按记录分片评估、检查覆盖、写出预测与指标 |
 
@@ -34,7 +34,7 @@
 
 `num_iterations` 决定一个 pack 更新几次，`metric_names` 决定 runner 汇总哪些目标专用指标。新增训练目标时，除实现这些方法，还需在 `normalize_config` 和目标选择处注册。
 
-架构适配器的 `training_units` 决定一次反传覆盖哪些题目。Qwen 每次返回一道题，反传后才计算下一题；双编码器一次返回整个 state 的题目，共享状态只构建一次。runner 按题目数和全局 state 数归一化后，对每个执行单元反传。适配器是普通 Python 对象，不给模型参数键增加前缀。
+架构适配器的 `training_units` 决定一次反传覆盖哪些题目。Qwen 在 `question` 模式下逐题返回并反传，在 `shared_state` 模式下（含 Valen-Decision-1.5 `bbox_blocks` 分块注意力与定位头）按共享状态一次返回并反传；双编码器同样按共享状态一次返回。runner 按题目数和全局 state 数归一化后，对每个执行单元反传。适配器是普通 Python 对象，不给模型参数键增加前缀。
 
 推理和评估都使用 `inference_units`。推理通过 `answer` 组装响应，评估额外计算 `question_metrics`。共享 state 的前向时间按题数摊分，并在报告中保留整个 state 的时间，不能把摊分值当作单题独立请求延迟。
 

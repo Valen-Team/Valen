@@ -185,8 +185,6 @@ Valen 也已接入 [Jev Decision Index](https://huggingface.co/spaces/multimodal
 
 [在线试用 Valen →](https://valen-team.github.io/zh-Hans/?example=ticket)
 
-早期结果保留在[归档 README](history/README_zh_preview.md)。
-
 <a id="快速开始"></a>
 
 ## 快速开始
@@ -353,7 +351,7 @@ docker run --rm --gpus device=0 --ipc=host \
   -p 127.0.0.1:30000:30000 \
   -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
   valen-sglang:0.1.0-dev3 \
-  --model-path Valen-Team/Valen-2B --served-model-name valen \
+  --model-path Valen-Team/Valen-Decision-1.5-2B --served-model-name valen \
   --dtype bfloat16 \
   --host 0.0.0.0 --port 30000
 ```
@@ -362,7 +360,7 @@ docker run --rm --gpus device=0 --ipc=host \
 
 已有兼容的官方 SGLang 环境时，可安装 `valen-sglang` wheel。完整步骤见[插件部署说明](serving/sglang/README_zh.md)。
 
-两种部署方式均通过 Valen 原生决策头提供 `/v1/systemone` 和 `/v1/decisions`，支持单 GPU 的文本、图片判断、选择与评分。服务就绪后发送请求：
+两种部署方式均通过 Valen 原生决策头提供 `/v1/systemone` 和 `/v1/decisions`，支持单 GPU 的文本、图片判断、选择、评分与定位框（bbox）。服务就绪后发送请求：
 
 ```bash
 curl http://localhost:30000/v1/decisions \
@@ -396,7 +394,7 @@ docker run --rm --gpus device=0 --ipc=host \
   -p 127.0.0.1:8000:8000 \
   -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
   valen-vllm:0.1.0-dev2 \
-  --model-path Valen-Team/Valen-2B \
+  --model-path Valen-Team/Valen-Decision-1.5-2B \
   --served-model-name valen \
   --host 0.0.0.0 --port 8000
 ```
@@ -407,7 +405,7 @@ docker run --rm --gpus device=0 --ipc=host \
 
 ```bash
 bash /absolute/path/to/serving-kit/vllm/install.sh
-MODEL=/absolute/path/to/Valen-2B MODEL_NAME=valen CUDA_VISIBLE_DEVICES=0 \
+MODEL=/absolute/path/to/Valen-Decision-1.5-2B MODEL_NAME=valen CUDA_VISIBLE_DEVICES=0 \
   bash /absolute/path/to/serving-kit/vllm/serve.sh
 ```
 
@@ -494,16 +492,16 @@ print(answer["answers"])
 
 使用 ONNX Runtime 在自己的应用中推理，无需安装 PyTorch 或 Transformers。Python 支持 CPU / NVIDIA CUDA，JavaScript / TypeScript 支持 Node.js CPU 与浏览器 WebGPU；C++ 当前提供 SystemOne 文本 FP32 CPU 集成。
 
-本地 Python 推理需要 Python 3.11+；仅 HTTP 客户端支持 Python 3.10+。Python 首次加载会下载完整的所选变体，例如 0.8B FP32 约 3.505 GB；后续复用缓存，也可传入本地模型目录。
+本地 Python 推理需要 Python 3.11+；仅 HTTP 客户端支持 Python 3.10+。Python 首次加载会下载完整的所选变体，例如 Valen-Decision-1.5 0.8B FP32 约 3.52 GB；后续复用缓存，也可传入本地模型目录。
 
 ```bash
-python -m pip install "valen-sdk[onnx]==0.3.0"
+python -m pip install "valen-sdk[onnx]==0.5.1"
 ```
 
 ```python
 from valen_sdk import Valen
 
-with Valen.local("Valen-Team/Valen-0.8B-ONNX", variant="fp32") as client:
+with Valen.local("Valen-Team/Valen-Decision-1.5-0.8B-ONNX", variant="fp32") as client:
     result = client.decisions(
         input="Please send my order to my new address.",
         questions=[{"name": "change_address", "type": "predicate",

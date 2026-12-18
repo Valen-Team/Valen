@@ -13,11 +13,11 @@ pip install -r scripts/export/qwen/requirements-onnx-v2-export.txt
 git clone https://github.com/microsoft/onnxruntime-genai.git /path/to/onnxruntime-genai
 git -C /path/to/onnxruntime-genai checkout 6b7ff3ca3efa15da219050fdb4ecf8bed67875af
 python scripts/export/qwen/onnx_v2.py \
-  --source /path/to/Valen-0.8B --output /path/to/new-cpu-bundle \
+  --source /path/to/Valen-Decision-1.5-0.8B --output /path/to/new-cpu-bundle \
   --upstream /path/to/onnxruntime-genai
 ```
 
-Run from the Valen repository root. Output must be new or empty. Repeat with native 2B/4B directories. The exporter checks the upstream revision and creates vision/head components.
+Run from the Valen repository root. Output must be new or empty. Repeat with native 2B/4B/9B/27B directories. The exporter checks the upstream revision and creates vision/head/grounding components.
 
 CPU FP32 is the default. `--provider cuda --precision fp16` exports the CUDA backbone/embedding variant, preserving FP32 vision, pooling and Mixer. Provider and precision are validated as a pair. For a protected CPU quantization candidate, add `--mlp-bits 8`; this quantizes only backbone MLP MatMul weights and leaves attention/recurrent, normalization, vision, embeddings and Mixer at their original precision. `--mlp-bits 4` is an experimental candidate. The quantizer explicitly excludes every non-selected node because upstream `nodes_to_include` alone is additive. Every candidate still needs the frozen quality gate and a target-device runtime test.
 

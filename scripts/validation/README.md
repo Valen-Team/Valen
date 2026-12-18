@@ -45,7 +45,7 @@ python scripts/validation/check_sdk_http.py \
 
 `check_sdk_http.mjs` reads the same prepared fixture payloads and expected real responses on stdin; `check_backends.prepared_cases` supplies them. The P1 cluster follow-up executed it against the cached, SHA256-verified **@valen-team/sdk@0.2.0** npm archive. The unmodified old `@valen/sdk` package name was not used as the published identity.
 
-Execute all five canonical Cookbook scripts from the website repository. Preserve stdout, stderr, exit status, model revision, dependency/runtime versions and code hashes. A successful import, mock response, synthetic model or graph load cannot replace this step. `Valen.local` is an ONNX path; connect to GGUF through `Valen.remote`.
+Execute the canonical Cookbook scripts from the website repository. Preserve stdout, stderr, exit status, model revision, dependency/runtime versions and code hashes. A successful import, mock response, synthetic model or graph load cannot replace this step. `Valen.local` is an ONNX path; connect to GGUF through `Valen.remote`.
 
 ## Reproducible latency and RSS
 
@@ -70,4 +70,4 @@ Before a relevant model/runtime/SDK release:
 3. Publish immutable small JSON evidence with source hashes, successful scopes, failures and explicit unexecuted scopes. A supported check that failed or did not run cannot be marked passed. Unsupported prebuilt video remains excluded from positive qualification and visible as a failed probe.
 4. Verify the actual remote release, site build/links, published package identities, and HF README/checksum changes using server metadata. Do not redownload large assets just to verify publication. Never move an existing tag or replace an existing PyPI/npm version.
 
-P1 keeps Python `valen-sdk==0.2.0`, JavaScript `@valen-team/sdk@0.2.0` / `npm-v0.2.0`, and runtime `gguf-runtime-v0.1.0` unchanged. Existing calls passed; no SDK inference fix or new registry version was needed. A future SDK code fix must use a new version and its safe publishing workflow.
+The P1 validation pass recorded below kept Python `valen-sdk==0.2.0`, JavaScript `@valen-team/sdk@0.2.0` / `npm-v0.2.0`, and runtime `gguf-runtime-v0.1.0` unchanged (subsequent Valen-Decision-1.5 releases ship Python `valen-sdk==0.5.1`, JavaScript `@valen-team/sdk@0.4.0`, and runtime `gguf-runtime-v0.2.0`). Existing calls passed; no SDK inference fix or new registry version was needed during P1. A future SDK code fix must use a new version and its safe publishing workflow.

@@ -14,6 +14,8 @@ The [Sokoban benchmark](sokoban/README.md) includes a deterministic environment,
 
 [game-v4 and arcade-v2](game/README.md) add labeled action scoring and complete-game evaluation for Maze, FrozenLake, Sokoban, LaneRacer and ParkourRunner. The new `game-v4/sokoban` and legacy `sokoban-v1/sokoban` results are reported separately.
 
+Also included in this directory are the `visualdecisionbench` multimodal benchmark evaluator and the [selective prediction reliability benchmark](reliability/README.md).
+
 Run commands from the repository root after installing the project. Generated data and results are excluded from Git. The modules are included in the Python package; default data paths are relative to the working directory.
 
 ## Scope

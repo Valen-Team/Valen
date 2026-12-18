@@ -45,16 +45,16 @@ python -m evaluation.decision_index pipeline \
   --edition 0.3 \
   --suite-dir data/decision-index/suite-0.3 \
   --engine evaluation.decision_index.engine:ValenEngine \
-  --model Valen-Team/Valen-2B \
+  --model Valen-Team/Valen-Decision-1.5-2B \
   --option device=cuda \
   --option attention=sdpa \
-  --out output/decision-index/0.3/Valen-2B \
+  --out output/decision-index/0.3/Valen-Decision-1.5-2B \
   --compact
 ```
 
 - `--model`: a complete published model directory or Hugging Face repository,
-  including `Valen-Team/Valen-0.8B`, `Valen-Team/Valen-2B` and
-  `Valen-Team/Valen-4B`. Hub models download to the standard Hugging Face cache.
+  including `Valen-Team/Valen-Decision-1.5-{0.8B,2B,4B,9B,27B}` and
+  `Valen-Team/Valen-{0.8B,2B,4B}`. Hub models download to the standard Hugging Face cache.
 - `--option revision=<commit>`: pin the Hub model revision; default `main`.
 - `--option device=cpu` or `device=cuda:1`: choose a different device.
 - `--option attention=eager|sdpa|flash_attention_2`: choose one backend.
@@ -76,20 +76,20 @@ Published ONNX models use `ValenONNXEngine` with the same upstream runner and sc
 
 ```bash
 python -m pip install \
-  "valen-sdk[onnx]==0.2.0" \
+  "valen-sdk[onnx]==0.5.1" \
   "decision-index @ git+https://github.com/apolinario/decision-index.git@f5a6e4fd85fed05e77878dfc4966d0568bfb45ec"
 python -m evaluation.decision_index pipeline \
   --edition 0.3 \
   --suite-dir data/decision-index/suite-0.3 \
   --engine evaluation.decision_index.onnx_engine:ValenONNXEngine \
-  --model Valen-Team/Valen-0.8B-ONNX \
+  --model Valen-Team/Valen-Decision-1.5-0.8B-ONNX \
   --option variant=fp32 \
   --option threads=4 \
-  --out output/decision-index/0.3/Valen-0.8B-ONNX-fp32 \
+  --out output/decision-index/0.3/Valen-Decision-1.5-0.8B-ONNX-fp32 \
   --compact
 ```
 
-`--model` also accepts the 2B or 4B ONNX repository or a local model directory. Use `--option variant=q8-mlp` for CPU MLP quantization and `--option threads=4` to set CPU threads. Once fully cached, add `--option offline=true` to prevent downloads; `--option revision=<commit>` selects a model revision. Keep separate output directories for each model and variant.
+`--model` also accepts other Valen-Decision-1.5 (`2B`/`4B`/`9B`/`27B`) or 1.0 (`0.8B`/`2B`/`4B`) ONNX repositories or a local model directory. Use `--option variant=q8-mlp` for CPU MLP quantization and `--option threads=4` to set CPU threads. Once fully cached, add `--option offline=true` to prevent downloads; `--option revision=<commit>` selects a model revision. Keep separate output directories for each model and variant.
 
 This adapter uses the native decision head and `shared_state`, retaining the upstream questions and candidate order without truncation. It is a CPU evaluation adapter; see [ONNX & SDKs](https://valen-team.github.io/docs/valen/onnx/) for in-app CUDA, images/video and browser inference.
 

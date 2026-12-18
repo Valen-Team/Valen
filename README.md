@@ -185,8 +185,6 @@ Use Valen’s probabilities to choose which tickets to route automatically and w
 
 [Try Valen online →](https://valen-team.github.io/?example=ticket)
 
-Earlier results remain in the [archived README](history/README_preview.md).
-
 <a id="quick-start"></a>
 
 ## Quick start
@@ -353,7 +351,7 @@ docker run --rm --gpus device=0 --ipc=host \
   -p 127.0.0.1:30000:30000 \
   -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
   valen-sglang:0.1.0-dev3 \
-  --model-path Valen-Team/Valen-2B --served-model-name valen \
+  --model-path Valen-Team/Valen-Decision-1.5-2B --served-model-name valen \
   --dtype bfloat16 \
   --host 0.0.0.0 --port 30000
 ```
@@ -362,7 +360,7 @@ docker run --rm --gpus device=0 --ipc=host \
 
 For a compatible official SGLang environment, install the `valen-sglang` wheel. See the [plugin deployment guide](serving/sglang/README.md).
 
-Both deployment options expose `/v1/systemone` and `/v1/decisions` through the same native Valen decision head. They support single-GPU text/image predicate, choice, and score questions. Once the server is ready:
+Both deployment options expose `/v1/systemone` and `/v1/decisions` through the same native Valen decision head. They support single-GPU text/image predicate, choice, score, and bbox questions. Once the server is ready:
 
 ```bash
 curl http://localhost:30000/v1/decisions \
@@ -396,7 +394,7 @@ docker run --rm --gpus device=0 --ipc=host \
   -p 127.0.0.1:8000:8000 \
   -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
   valen-vllm:0.1.0-dev2 \
-  --model-path Valen-Team/Valen-2B \
+  --model-path Valen-Team/Valen-Decision-1.5-2B \
   --served-model-name valen \
   --host 0.0.0.0 --port 8000
 ```
@@ -407,7 +405,7 @@ Install the plugin in the [vLLM environment](serving/vllm/README.md) and start t
 
 ```bash
 bash /absolute/path/to/serving-kit/vllm/install.sh
-MODEL=/absolute/path/to/Valen-2B MODEL_NAME=valen CUDA_VISIBLE_DEVICES=0 \
+MODEL=/absolute/path/to/Valen-Decision-1.5-2B MODEL_NAME=valen CUDA_VISIBLE_DEVICES=0 \
   bash /absolute/path/to/serving-kit/vllm/serve.sh
 ```
 
@@ -494,16 +492,16 @@ The first load caches native model weights. Once cached, add `local_files_only=T
 
 Run inference in your application with ONNX Runtime, without installing PyTorch or Transformers. Python supports CPU / NVIDIA CUDA, JavaScript / TypeScript supports Node.js CPU and browser WebGPU, and C++ currently provides a SystemOne text FP32 CPU integration.
 
-Local Python inference needs Python 3.11+; HTTP-only clients support Python 3.10+. Python downloads the full selected variant on first use, such as about 3.505 GB for 0.8B FP32, and reuses the cache on later runs. A local model directory also works.
+Local Python inference needs Python 3.11+; HTTP-only clients support Python 3.10+. Python downloads the full selected variant on first use, such as about 3.52 GB for Valen-Decision-1.5 0.8B FP32, and reuses the cache on later runs. A local model directory also works.
 
 ```bash
-python -m pip install "valen-sdk[onnx]==0.3.0"
+python -m pip install "valen-sdk[onnx]==0.5.1"
 ```
 
 ```python
 from valen_sdk import Valen
 
-with Valen.local("Valen-Team/Valen-0.8B-ONNX", variant="fp32") as client:
+with Valen.local("Valen-Team/Valen-Decision-1.5-0.8B-ONNX", variant="fp32") as client:
     result = client.decisions(
         input="Please send my order to my new address.",
         questions=[{"name": "change_address", "type": "predicate",

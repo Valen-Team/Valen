@@ -94,13 +94,13 @@ python -m pip install -r scripts/export/qwen/requirements-onnx-v2-export.txt
 git clone https://github.com/microsoft/onnxruntime-genai.git /path/to/onnxruntime-genai
 git -C /path/to/onnxruntime-genai checkout 6b7ff3ca3efa15da219050fdb4ecf8bed67875af
 python scripts/export/qwen/onnx_v2.py \
-  --source /path/to/Valen-0.8B --output /path/to/new-cpu-bundle \
+  --source /path/to/Valen-Decision-1.5-0.8B --output /path/to/new-cpu-bundle \
   --upstream /path/to/onnxruntime-genai
 ```
 
 从 Valen 仓库根目录运行，输出目录须为空或不存在。CPU 默认导出 FP32；CUDA 使用 `--provider cuda --precision fp16`。使用 `onnx_v2_quantize.py` 添加仅量化 MLP 的 `q8-mlp` 候选；0.8B 浏览器图由 `onnx_v2_web.py` 单独生成。
 
-产物包含 `valen_onnx.json`、embedding、vision、融合决策图及外部权重，使用独立的 Python / JavaScript SDK 加载。导出完成后仍需完成原生输出对齐、质量与目标设备验证。已发布变体为 `fp32`、`q8-mlp`、`cuda-fp16`，以及 0.8B 的 `web-portable`。
+产物包含 `valen_onnx.json`、embedding、vision、融合决策图（1.5 含 `grounding` 图）及外部权重，支持 0.8B 至 27B，使用独立的 Python / JavaScript SDK 加载。导出完成后仍需完成原生输出对齐、质量与目标设备验证。已发布变体为 `fp32`、`q8-mlp`、`cuda-fp16`，以及 0.8B 的 `web-portable`。
 
 环境、完整参数与模板来源见 [模块化 ONNX 导出](export/qwen/README-onnx-v2_zh.md)（[English](export/qwen/README-onnx-v2.md)）。发布的 HF 模型仓库保存资产、清单和使用/验证文档；SDK 源码分别维护在 [Python](https://github.com/Valen-Team/valen-sdk-python)、[JavaScript](https://github.com/Valen-Team/valen-sdk-js)、[C++](https://github.com/Valen-Team/valen-sdk-cpp) 仓库。
 

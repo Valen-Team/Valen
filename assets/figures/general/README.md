@@ -11,7 +11,7 @@ python scripts/eval/plot_general.py --output-dir /tmp/valen-general-details
 
 The script writes PNG, SVG and PDF files to that directory. The snapshot does not include per-question predictions or model weights.
 
-The main READMEs use a four-panel bar chart comparing General and Sokoban accuracy and latency for three models per panel.
+The archived 0.1.0 Preview README used a four-panel bar chart comparing General and Sokoban accuracy and latency for three models per panel.
 To regenerate its PNG, SVG and PDF versions in `assets/figures/`, run:
 
 ```bash
