@@ -1,6 +1,7 @@
 """JevBench mapping, pinned scoring, failure accounting and resume behavior."""
 from copy import deepcopy
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -144,6 +145,98 @@ def test_end_to_end_runner_coverage_and_resume_guard(tmp_path, monkeypatch):
     assert calls == ["decision"]
     with pytest.raises(ValueError, match="changed"):
         evaluate.run(checkpoint, "test", output, "cpu", warmup=1, resume=True)
+
+
+def test_hf_release_loading_local_and_hub_snapshot(tmp_path, monkeypatch):
+    import transformers
+    import huggingface_hub
+    from evaluation.jevbench import evaluate
+    from evaluation.jevbench.compare_models import compare_models
+    from valen.data.schema import candidates
+
+    tasks = [
+        task("choice", "b", "A cat"),
+        Task("task-2", "family", "A cat",
+             {"type": "noul", "instructions": "Check", "criteria": {"true": "yes", "false": "no"}},
+             ["no", "yes"], "yes", "public"),
+        Task("task-3", "family", "A cat",
+             {"type": "score", "instructions": "Rate", "criteria": ["low", "high"]},
+             ["0", "1"], 1, "public"),
+    ]
+    data_manifest = {"tasks": 3, "tiers": {"task-1": "easy", "task-2": "standard", "task-3": "hard"},
+                     "canonical_sha256": "test"}
+    monkeypatch.setattr(evaluate, "load_dataset", lambda *args: (tasks, data_manifest))
+    monkeypatch.setattr("evaluation.jevbench.compare_models.load_dataset", lambda *args: (tasks, data_manifest))
+    seen_calls = []
+
+    class ReleasedModel(torch.nn.Module):
+        architecture = "qwen"
+        model_name = "Valen"
+
+        def __init__(self, folder):
+            super().__init__()
+            self.weight = torch.nn.Parameter(torch.tensor(0.))
+            self.backbone_autocast_dtype = torch.bfloat16
+            self.config = SimpleNamespace(valen_max_length=1024)
+            self.folder = folder
+
+        def make_compiler(self, media_root="."):
+            def compile(record):
+                q = record["request"]["questions"]["decision"]
+                pairs = candidates(q)
+                question = SimpleNamespace(qid="decision", kind=q["type"], keys=[k for k, _ in pairs],
+                                           descriptions=[d for _, d in pairs])
+                return SimpleNamespace(inputs={}, questions=[question], logical_tokens=10, compute_tokens=10)
+            return SimpleNamespace(compile=compile)
+
+        def forward_state(self, state):
+            seen_calls.append((self.folder.name, self.config.valen_max_length, self.backbone_autocast_dtype))
+            return [torch.tensor([.9 if k in ("b", "true", "1") else .1 for k in q.keys]).log() for q in state.questions]
+
+    loaded_options = []
+
+    def fake_from_pretrained(folder, **options):
+        loaded_options.append((Path(folder), options))
+        return ReleasedModel(Path(folder))
+
+    monkeypatch.setattr(transformers.AutoModel, "from_pretrained", fake_from_pretrained)
+
+    cache_snap = tmp_path / "models--Valen-Team--Valen-Decision-1.5-0.8B" / "snapshots" / "abc1234"
+    cache_snap.mkdir(parents=True)
+    (cache_snap / "model.safetensors").write_bytes(b"weights-0.8b")
+    (cache_snap / "config.json").write_text(json.dumps({
+        "model_type": "valen_qwen",
+        "valen_head": {"head_type": "mixer"},
+        "qwen_execution": "shared_state",
+        "valen_max_length": 32768,
+        "valen_full_attention_mask": "bbox_blocks",
+    }))
+    out_local = tmp_path / "run-0.8b"
+    report_local = evaluate.run(cache_snap, "test", out_local, "cpu", max_length=512, warmup=0)
+    assert report_local["complete"] and report_local["accuracy"] == 1.
+    assert report_local["model"] == "Valen-Team/Valen-Decision-1.5-0.8B"
+    assert report_local["head"] == "mixer"
+    assert loaded_options[0][1]["attn_implementation"] == "sdpa"
+    assert loaded_options[0][1]["trust_remote_code"] is True
+    assert seen_calls == [("abc1234", 512, None)] * 3
+    # Resume against the same local snapshot works without re-running completed tasks.
+    evaluate.run(cache_snap, "test", out_local, "cpu", max_length=512, warmup=0, resume=True)
+    assert len(seen_calls) == 3
+
+    hub_snap = tmp_path / "Valen-Decision-1.5-2B"
+    hub_snap.mkdir()
+    (hub_snap / "model-00001-of-00002.safetensors").write_bytes(b"shard-1")
+    (hub_snap / "model-00002-of-00002.safetensors").write_bytes(b"shard-2")
+    (hub_snap / "config.json").write_text((cache_snap / "config.json").read_text())
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", lambda repo, **kw: str(hub_snap))
+    out_hub = tmp_path / "run-2b"
+    report_hub = evaluate.run("Valen-Team/Valen-Decision-1.5-2B", "test", out_hub, "cpu", max_length=512, warmup=0)
+    assert report_hub["complete"] and report_hub["model"] == "Valen-Team/Valen-Decision-1.5-2B"
+    compared = compare_models([out_local, out_hub], "test", tmp_path / "compared")
+    assert [m["model"] for m in compared["models"]] == [
+        "Valen-Team/Valen-Decision-1.5-0.8B",
+        "Valen-Team/Valen-Decision-1.5-2B",
+    ]
 
 
 def test_loader_rejects_modified_snapshot_before_model_loading(tmp_path):

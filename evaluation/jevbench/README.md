@@ -1,6 +1,7 @@
 # JevBench public evaluation
 
-This evaluates local Valen checkpoints on the public tasks from
+This evaluates local Valen training checkpoints or published Hugging Face releases
+on the public tasks from
 [fstandhartinger/jevbench](https://github.com/fstandhartinger/jevbench), pinned to
 `bb05a335bc809e61b20c0f745d25499a82b326fc`.
 The snapshot has 48 easy, 72 standard and 111 hard tasks: 231 decisions in total.
@@ -12,6 +13,12 @@ Run from the Valen repository root with its Python environment activated:
 # Default destination: data/jevbench.
 python -m evaluation.jevbench.dataset
 
+# Published Hugging Face release (repo ID or local snapshot directory):
+python -m evaluation.jevbench.evaluate \
+  --model Valen-Team/Valen-Decision-1.5-2B \
+  --output JevBench-exp/runs/Valen-Decision-1.5-2B
+
+# Or a local training checkpoint directory containing checkpoint.pt:
 python -m evaluation.jevbench.evaluate \
   --checkpoint next-generation-qwen/mixer/joint/latest \
   --output JevBench-exp/runs/mixer
@@ -21,6 +28,11 @@ python -m evaluation.jevbench.compare \
          JevBench-exp/runs/role_mlp JevBench-exp/runs/mixer \
   --output JevBench-exp/comparison
 ```
+
+`--checkpoint` and `--model` are interchangeable; add `--revision`, `--lora` and
+`--base-model` when loading a specific Hub revision or unmerged LoRA release
+(published releases default to `--attn-implementation sdpa`, matching
+`evaluation.visualdecisionbench.evaluate`).
 
 The downloader's `--output` and evaluator's `--dataset` select another dataset
 directory. Set `VALEN_JEVBENCH_DATA` to change the default dataset directory for

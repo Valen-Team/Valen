@@ -1,4 +1,4 @@
-"""Evaluate one local Valen checkpoint on the frozen public JevBench tasks."""
+"""Evaluate one Valen training checkpoint or published Hugging Face release on the frozen public JevBench tasks."""
 import argparse
 import hashlib
 import importlib.metadata
@@ -61,26 +61,92 @@ def read_predictions(path, task_ids):
     return records
 
 
+def _release_weights_sha256(folder, lora=False):
+    weights = sorted(folder.glob("*.safetensors"))
+    if lora:
+        weights += sorted((folder / "lora").glob("*.safetensors"))
+    if not weights:
+        raise FileNotFoundError(f"Expected checkpoint.pt or *.safetensors in {folder}")
+    if len(weights) == 1:
+        return file_hash(weights[0])
+    entries = "\n".join(f"{path.relative_to(folder).as_posix()}:{file_hash(path)}" for path in weights)
+    return hashlib.sha256(entries.encode()).hexdigest()
+
+
+def _release_label(source, root, local, lora, revision="main"):
+    if not local:
+        label = source if revision == "main" else f"{source}@{revision}"
+    elif root.parent.name == "snapshots" and root.parent.parent.name.startswith("models--"):
+        label = root.parent.parent.name.removeprefix("models--").replace("--", "/", 1)
+    else:
+        label = root.name
+    return label + ("/unmerged" if lora else "")
+
+
 def run(checkpoint, dataset, output, device="cuda", files=DEFAULT_FILES, limit=None,
-        max_length=None, warmup=1, resume=False, attn_implementation=None):
+        max_length=None, warmup=1, resume=False, attn_implementation=None, *,
+        revision="main", lora=False, base_model=None):
     if warmup < 0 or limit is not None and limit <= 0:
         raise ValueError("warmup must be nonnegative; limit must be positive")
+    if max_length is not None and max_length <= 0:
+        raise ValueError("max_length must be positive")
+    if base_model and not lora:
+        raise ValueError("--base-model requires --lora")
     tasks, data_manifest = load_dataset(dataset, files)
     if limit:
         tasks = tasks[:limit]
-    checkpoint, output = Path(checkpoint).resolve(), Path(output).resolve()
-    config = normalize_model_config(json.loads((checkpoint / "config.json").read_text(encoding="utf-8")))
-    config = with_attention_implementation(config, attn_implementation)
-    config.update(device=device, gradient_checkpointing=False)
-    if max_length is not None:
-        if max_length <= 0:
-            raise ValueError("max_length must be positive")
-        config["max_length"] = max_length
-    if str(device).startswith("cpu"):
-        config["dtype"] = "fp32"
+    raw_source = str(checkpoint)
+    candidate = Path(checkpoint).expanduser()
+    output = Path(output).resolve()
+    local = candidate.is_dir()
+    training_checkpoint = local and not lora and (candidate / "checkpoint.pt").is_file()
+    if training_checkpoint:
+        checkpoint = candidate.resolve()
+        config = normalize_model_config(json.loads((checkpoint / "config.json").read_text(encoding="utf-8")))
+        config = with_attention_implementation(config, attn_implementation)
+        config.update(device=device, gradient_checkpointing=False)
+        if max_length is not None:
+            config["max_length"] = max_length
+        if str(device).startswith("cpu"):
+            config["dtype"] = "fp32"
+        checkpoint_sha256 = file_hash(checkpoint / "checkpoint.pt")
+    else:
+        if attn_implementation is not None and attn_implementation not in ATTENTION_IMPLEMENTATIONS:
+            raise ValueError(f"Unsupported attn_implementation: {attn_implementation!r}")
+        if local:
+            root = candidate.resolve()
+        elif candidate.exists() or raw_source.startswith((".", "/", "~")) or len(Path(raw_source).parts) != 2:
+            raise FileNotFoundError(f"Checkpoint directory not found: {checkpoint}")
+        else:
+            from huggingface_hub import snapshot_download
+            downloaded = snapshot_download(raw_source, revision=revision,
+                                           allow_patterns="unmerged/*" if lora else None)
+            root = Path(downloaded).resolve()
+        checkpoint = (root / "unmerged").resolve() if lora else root
+        if not (checkpoint / "config.json").is_file():
+            raise FileNotFoundError(f"Missing config.json in {checkpoint}")
+        saved = json.loads((checkpoint / "config.json").read_text(encoding="utf-8"))
+        if saved.get("model_type") != "valen_qwen":
+            raise ValueError(f"Expected a published Valen release (model_type='valen_qwen') in {checkpoint}")
+        checkpoint_sha256 = _release_weights_sha256(checkpoint, lora=lora)
+        attention = attn_implementation or "sdpa"
+        is_cpu = str(device).startswith("cpu")
+        resolved_base = (str(Path(base_model).expanduser().resolve())
+                         if base_model and Path(base_model).expanduser().exists() else base_model)
+        config = {"architecture": "qwen", "format": "unmerged" if lora else "complete",
+                  "model": raw_source, "model_path": str(checkpoint),
+                  "revision": None if local else revision, "base_model": resolved_base,
+                  "head_type": (saved.get("valen_head") or {}).get("head_type", "mixer"),
+                  "stage": None, "qwen_execution": saved.get("qwen_execution", "shared_state"),
+                  "max_length": max_length if max_length is not None else saved.get("valen_max_length", 32768),
+                  "media_kwargs": saved.get("valen_media_kwargs") or {},
+                  "full_attention_mask": saved.get("valen_full_attention_mask", "causal"),
+                  "attn_implementation": attention,
+                  "dtype": "bf16" if lora else ("fp32" if is_cpu else str(saved.get("dtype") or "auto")),
+                  "device": str(device)}
     hardware = torch.cuda.get_device_name(torch.device(device)) if str(device).startswith("cuda") else platform.processor() or "cpu"
     manifest = {"benchmark_revision": REVISION, "mapping_version": MAPPING_VERSION,
-                "checkpoint": str(checkpoint), "checkpoint_sha256": file_hash(checkpoint / "checkpoint.pt"),
+                "checkpoint": str(checkpoint), "checkpoint_sha256": checkpoint_sha256,
                 "checkpoint_config_sha256": file_hash(checkpoint / "config.json"),
                 "runtime_config": config, "dataset": data_manifest,
                 "task_ids_sha256": hashlib.sha256("\n".join(t.id for t in tasks).encode()).hexdigest(),
@@ -104,13 +170,33 @@ def run(checkpoint, dataset, output, device="cuda", files=DEFAULT_FILES, limit=N
     records = read_predictions(path, task_ids)
     done = {row["task_id"] for row in records}
     load_started = time.perf_counter()
-    torch.manual_seed(config.get("seed", 42))
-    model = build_model(config)
-    payload = load_checkpoint(checkpoint, model)
-    model.eval().requires_grad_(False)
-    compiler = build_compiler(config, ".")
+    if training_checkpoint:
+        torch.manual_seed(config.get("seed", 42))
+        model = build_model(config)
+        payload = load_checkpoint(checkpoint, model)
+        model.eval().requires_grad_(False)
+        compiler = build_compiler(config, ".")
+        identity = getattr(model, "model_name", "Valen") + "/" + config.get("head_type", "bilinear") + "/" + config.get("stage", "joint")
+    else:
+        from transformers import AutoModel
+        options = {"trust_remote_code": True,
+                   "dtype": torch.bfloat16 if lora else (torch.float32 if is_cpu else "auto"),
+                   "attn_implementation": attention,
+                   "local_files_only": not lora}
+        if lora and resolved_base:
+            options["base_model_path"] = resolved_base
+        model = AutoModel.from_pretrained(checkpoint, **options).to(device).eval()
+        model.requires_grad_(False)
+        if is_cpu and getattr(model, "backbone_autocast_dtype", None) is not None:
+            model.backbone_autocast_dtype = None
+        if max_length is not None:
+            model.config.valen_max_length = max_length
+        compiler = model.make_compiler(media_root=".")
+        torch.set_float32_matmul_precision("highest")
+        torch.backends.cudnn.allow_tf32 = False
+        payload = {}
+        identity = _release_label(raw_source, root, local, lora, revision)
     load_seconds = time.perf_counter() - load_started
-    identity = getattr(model, "model_name", "Valen") + "/" + config.get("head_type", "bilinear") + "/" + config.get("stage", "joint")
 
     def synchronize():
         if str(device).startswith("cuda"):
@@ -197,9 +283,13 @@ def run(checkpoint, dataset, output, device="cuda", files=DEFAULT_FILES, limit=N
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", required=True)
+    parser.add_argument("--checkpoint", "--model", dest="checkpoint", required=True,
+                        help="Training checkpoint directory, local release directory, or Hugging Face repo ID")
     parser.add_argument("--dataset", type=Path, default=DEFAULT_ROOT)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--revision", default="main", help="Hub branch or tag when loading a Hugging Face release")
+    parser.add_argument("--lora", action="store_true", help="Load a release's unmerged/ LoRA bundle")
+    parser.add_argument("--base-model", help="Optional local original Qwen base for --lora")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--attn-implementation", choices=ATTENTION_IMPLEMENTATIONS)
     parser.add_argument("--files", nargs="+", choices=DEFAULT_FILES, default=DEFAULT_FILES)
@@ -208,8 +298,11 @@ def main():
     parser.add_argument("--warmup", type=int, default=1, help="Unmeasured warmup calls per question type")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
+    if args.base_model and not args.lora:
+        parser.error("--base-model requires --lora")
     run(args.checkpoint, args.dataset, args.output, args.device, args.files, args.limit,
-        args.max_length, args.warmup, args.resume, args.attn_implementation)
+        args.max_length, args.warmup, args.resume, args.attn_implementation,
+        revision=args.revision, lora=args.lora, base_model=args.base_model)
 
 
 if __name__ == "__main__":

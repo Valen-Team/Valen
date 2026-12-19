@@ -2,9 +2,10 @@
 
 This directory contains environments for evaluating complete decision sequences. For labeled JSONL questions and probability metrics, use `python -m valen.evaluate`; see the [script guide](../scripts/README.md).
 
-The [JevBench evaluator](jevbench/README.md) runs local Valen checkpoints on a
-frozen 231-task public snapshot, with upstream scoring, calibration and latency
-reports. Its local experiment files live in the Git-ignored `JevBench-exp/`.
+The [JevBench evaluator](jevbench/README.md) runs local Valen training
+checkpoints or published Hugging Face releases on a frozen 231-task public
+snapshot, with upstream scoring, calibration and latency reports. Its local
+experiment files live in the Git-ignored `JevBench-exp/`.
 
 The [Decision Index adapter](decision_index/README.md) connects published Valen
 models to the upstream frozen 0.3 and 0.2.1 public suites, runner and scorers.
