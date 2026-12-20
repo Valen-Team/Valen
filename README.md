@@ -19,7 +19,7 @@
 
 <p align="center">
   <strong>English</strong> · <a href="README_zh.md">简体中文</a><br>
-  <a href="https://arxiv.org/abs/2612.19976">Technical Report</a> · <a href="https://huggingface.co/papers/2612.19976">HF Paper</a> · <a href="https://valen-team.github.io/">Try Valen</a> · <a href="https://huggingface.co/spaces/Valen-Team/Valen-API">Playground</a> · <a href="https://valen-team.github.io/docs/">Documentation</a> · <a href="https://valen-team.github.io/docs/valen/api/">API</a> · <a href="https://github.com/Valen-Team/skills">Agent skill</a> · <a href="https://huggingface.co/Valen-Team">Hugging Face</a>
+  <a href="https://arxiv.org/abs/2612.19976">Technical Report</a> · <a href="https://huggingface.co/papers/2612.19976">HF Paper</a> · <a href="https://paperswithcode.co/paper/2612.19976#results">Papers with Code</a> · <a href="https://valen-team.github.io/">Try Valen</a> · <a href="https://huggingface.co/spaces/Valen-Team/Valen-API">Playground</a> · <a href="https://valen-team.github.io/docs/">Documentation</a> · <a href="https://valen-team.github.io/docs/valen/api/">API</a> · <a href="https://github.com/Valen-Team/skills">Agent skill</a> · <a href="https://huggingface.co/Valen-Team">Hugging Face</a>
 </p>
 
 <p align="center">
@@ -151,6 +151,11 @@ Game decision-making demos are hidden for now; the files stay in assets/demos/ga
 [JevalKit](https://github.com/Valen-Team/JevalKit) is our evaluation toolkit for decision models, with unified model interfaces, benchmark integration, and scoring protocols. Use it to evaluate and compare decision models across supported benchmarks.
 
 Valen is also integrated into the [Jev Decision Index](https://huggingface.co/spaces/multimodalart/jev-decision-index). On Decision Index 0.4.1, Valen-Decision-1.5-27B ranks first of 83 entrants on the public Vision track and fifth on the full Vision score, which adds private test sets (11 November 2026 snapshot). Visit the index for comparisons with other decision models, and see [per-size results](https://valen-team.github.io/docs/valen/decision-index/).
+
+All five Valen-Decision-1.5 checkpoints are also tracked on [Papers with Code · Typed Decisions](https://paperswithcode.co/benchmark/typed-decisions?task=decision-making) (evaluated with [JevalKit](https://github.com/Valen-Team/JevalKit)):
+
+- **27B:** [![Papers with Code: Valen-Decision-1.5-27B on Typed Decisions](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53152&live=1)](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53152) · **9B:** [![Papers with Code: Valen-Decision-1.5-9B on Typed Decisions](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53310&live=1)](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53310) · **4B:** [![Papers with Code: Valen-Decision-1.5-4B on Typed Decisions](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53311&live=1)](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53311)
+- **2B:** [![Papers with Code: Valen-Decision-1.5-2B on Typed Decisions](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53312&live=1)](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53312) · **0.8B:** [![Papers with Code: Valen-Decision-1.5-0.8B on Typed Decisions](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53313&live=1)](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53313)
 
 **Valen-Decision-1.5** delivers state-of-the-art multimodal decision-making while keeping strong text decision-making. The Valen-Decision-1.5 series also performs strongly on tasks that output bounding boxes. The figure below shows the evaluation results of Valen-Decision-1.5-27B.
 

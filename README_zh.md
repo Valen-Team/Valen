@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong><br>
-  <a href="https://arxiv.org/abs/2612.19976">技术报告</a> · <a href="https://huggingface.co/papers/2612.19976">HF Paper</a> · <a href="https://valen-team.github.io/zh-Hans/">在线体验</a> · <a href="https://huggingface.co/spaces/Valen-Team/Valen-API">Playground</a> · <a href="https://valen-team.github.io/zh-Hans/docs/">文档</a> · <a href="https://valen-team.github.io/zh-Hans/docs/valen/api/">API</a> · <a href="https://github.com/Valen-Team/skills">Agent skill</a> · <a href="https://huggingface.co/Valen-Team">Hugging Face</a>
+  <a href="https://arxiv.org/abs/2612.19976">技术报告</a> · <a href="https://huggingface.co/papers/2612.19976">HF Paper</a> · <a href="https://paperswithcode.co/paper/2612.19976#results">Papers with Code</a> · <a href="https://valen-team.github.io/zh-Hans/">在线体验</a> · <a href="https://huggingface.co/spaces/Valen-Team/Valen-API">Playground</a> · <a href="https://valen-team.github.io/zh-Hans/docs/">文档</a> · <a href="https://valen-team.github.io/zh-Hans/docs/valen/api/">API</a> · <a href="https://github.com/Valen-Team/skills">Agent skill</a> · <a href="https://huggingface.co/Valen-Team">Hugging Face</a>
 </p>
 
 <p align="center">
@@ -151,6 +151,11 @@ Game decision-making demos are hidden for now; the files stay in assets/demos/ga
 [JevalKit](https://github.com/Valen-Team/JevalKit) 是我们的决策模型评测工具，提供统一的模型接口、Benchmark 接入和评分协议，可用于在支持的评测任务上评估与比较不同决策模型。
 
 Valen 也已接入 [Jev Decision Index](https://huggingface.co/spaces/multimodalart/jev-decision-index)。在 Decision Index 0.4.1 上，Valen-Decision-1.5-27B 在公开视觉榜的 83 个参评模型中排第一，计入私有测试集的视觉总分排第五（2026 年 11 月 11 日榜单）。可前往查看与其他决策模型的对比，[各尺寸结果](https://valen-team.github.io/zh-Hans/docs/valen/decision-index/)见文档。
+
+Valen-Decision-1.5 全部五个尺寸也已收录至 [Papers with Code · Typed Decisions](https://paperswithcode.co/benchmark/typed-decisions?task=decision-making) 榜单（使用 [JevalKit](https://github.com/Valen-Team/JevalKit) 评测）：
+
+- **27B：** [![Papers with Code: Valen-Decision-1.5-27B on Typed Decisions](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53152&live=1)](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53152) · **9B：** [![Papers with Code: Valen-Decision-1.5-9B on Typed Decisions](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53310&live=1)](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53310) · **4B：** [![Papers with Code: Valen-Decision-1.5-4B on Typed Decisions](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53311&live=1)](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53311)
+- **2B：** [![Papers with Code: Valen-Decision-1.5-2B on Typed Decisions](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53312&live=1)](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53312) · **0.8B：** [![Papers with Code: Valen-Decision-1.5-0.8B on Typed Decisions](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53313&live=1)](https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53313)
 
 **Valen-Decision-1.5** 在取得 SOTA 多模态决策能力的同时，也保有强劲的文本决策水平。同时，Valen-Decision-1.5 系列模型在输出 bbox 的任务上也取得了优异的效果。下图为 Valen-Decision-1.5-27B 的评测结果。
 
