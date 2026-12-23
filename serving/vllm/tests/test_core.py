@@ -5,9 +5,11 @@ import importlib.util
 import io
 import math
 import os
+import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import torch
 from fastapi import FastAPI
@@ -195,3 +197,62 @@ class TestContract(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 read_image(SimpleNamespace(url=url))
+
+
+class TestVllmCompatibility(unittest.TestCase):
+    def test_valen_pooling_task_matches_runtime(self):
+        from valen_vllm._vllm_compat import valen_pooling_task
+
+        runner = "VLLM_USE_V2_MODEL_RUNNER"
+        tasks = {"classify", "embed", "token_embed", "token_classify", "embed&token_classify"}
+        with_plugin = tasks | {"plugin"}
+        for legacy, setting, cpu, gpu_tasks, cpu_tasks, expected in [
+            (True, "0", False, tasks, None, "plugin"),
+            (True, "1", False, tasks, None, "classify"),
+            (False, None, False, tasks, with_plugin, "classify"),
+            (False, None, True, with_plugin, tasks, "classify"),
+            (False, None, False, with_plugin, tasks, "plugin"),
+            (False, None, True, tasks, with_plugin, "plugin"),
+        ]:
+            envs = SimpleNamespace(environment_variables={runner: int} if legacy else {})
+            platform = SimpleNamespace(uses_standalone_cpu_model_runner=lambda: cpu)
+            modules = {
+                "vllm": SimpleNamespace(envs=envs),
+                "vllm.platforms": SimpleNamespace(current_platform=platform),
+                "vllm.v1.worker.gpu.pool.pooling_runner": SimpleNamespace(
+                    _SUPPORTED_TASKS=gpu_tasks
+                ),
+                "vllm.v1.worker.cpu.pooling_runner": SimpleNamespace(
+                    _SUPPORTED_TASKS=cpu_tasks
+                ),
+            }
+            with self.subTest(legacy=legacy, setting=setting, cpu=cpu, expected=expected):
+                with patch.dict(sys.modules, modules), patch.dict(
+                    os.environ, {runner: setting} if setting else {}, clear=True
+                ):
+                    self.assertEqual(valen_pooling_task(), expected)
+                    self.assertIn(expected, ValenEndpointPlugin.required_tasks)
+
+    def test_launch_server_runner_env(self):
+        from valen_vllm import launch_server
+
+        runner = "VLLM_USE_V2_MODEL_RUNNER"
+        for legacy, initial, expected in [
+            (True, None, "0"),
+            (True, "1", "1"),
+            (False, "0", None),
+            (False, "1", "1"),
+            (False, None, None),
+        ]:
+            envs = SimpleNamespace(environment_variables={runner: int} if legacy else {})
+            with (
+                self.subTest(legacy=legacy, initial=initial),
+                patch.dict(sys.modules, {"vllm": SimpleNamespace(envs=envs)}),
+                patch.dict(os.environ, {runner: initial} if initial else {}, clear=True),
+                patch("valen_vllm.register"),
+                patch("os.execvp") as execute,
+                patch.object(sys, "argv", ["launch_server"]),
+            ):
+                launch_server.main()
+                execute.assert_called_once()
+                self.assertEqual(os.environ.get(runner), expected)

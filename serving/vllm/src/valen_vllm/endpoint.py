@@ -10,6 +10,7 @@ import torch
 from fastapi import HTTPException, Request
 from PIL import Image
 
+from valen_vllm._vllm_compat import valen_pooling_task
 from valen_vllm.answers import answers
 from valen_vllm.blocks import GLUE, token_segments
 from valen_vllm.compiler import encode_valen, valen_messages
@@ -42,7 +43,7 @@ def read_image(source):
 
 class ValenEndpointPlugin:
     name = "valen"
-    required_tasks = ("plugin",)
+    required_tasks = ("plugin", "classify")
 
     def attach_router(self, app):
         @app.post("/v1/systemone")
@@ -72,6 +73,10 @@ class ValenEndpointPlugin:
         from vllm.pooling_params import PoolingParams
 
         config = engine_client.model_config
+        pooling_task = valen_pooling_task()
+        if pooling_task == "classify":
+            # Only Valen's routes build the layout required by the pooler.
+            state.serving_classification = state.serving_pooling = state.serving_scores = None
         tokenizer = AutoTokenizer.from_pretrained(
             config.tokenizer,
             revision=config.tokenizer_revision,
@@ -138,7 +143,7 @@ class ValenEndpointPlugin:
             if images:
                 prompt["multi_modal_data"] = {"image": images}
             params = PoolingParams(
-                task="plugin",
+                task=pooling_task,
                 skip_reading_prefix_cache=True,
                 extra_kwargs={"valen_layout": layout},
             )
