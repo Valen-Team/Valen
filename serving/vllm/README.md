@@ -6,6 +6,8 @@ Install the Valen plugin in an official vLLM environment and start a local HTTP 
 
 Linux x86-64, an NVIDIA GPU, a compatible CUDA driver, and Docker with NVIDIA Container Toolkit. You can also install the plugin directly in an existing vLLM Python environment.
 
+The Docker example and the prebuilt image use vLLM 0.33.0. For an existing vLLM 0.35.0 environment, build the plugin from Valen’s `main` branch to include the [model runner compatibility fix](https://github.com/Valen-Team/Valen/pull/55).
+
 ## Build the kit
 
 Get the [Valen source](https://github.com/Valen-Team/Valen) and build the wheel and kit from the repository root. Copy `serving-kit/vllm/` and a complete checkpoint to the GPU host.

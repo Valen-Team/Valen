@@ -17,8 +17,10 @@ The [Sokoban benchmark](sokoban/README.md) includes a deterministic environment,
 
 Also included in this directory are the `visualdecisionbench` multimodal benchmark evaluator and the [selective prediction reliability benchmark](reliability/README.md).
 
-Run commands from the repository root after installing the project. Generated data and results are excluded from Git. The modules are included in the Python package; default data paths are relative to the working directory.
+Run commands from the repository root after installing the project. The modules are included in the Python package; default data paths are relative to the working directory.
 
 ## Scope
 
-Reusable evaluation components were selected from the development repository. Cluster job wrappers, training diagnostics, experiment-specific subset selection, alternate test-set variants, report snapshots and presentation scripts are not included. No historical experiment results or model checkpoints are bundled.
+This directory omits cluster job wrappers, training diagnostics, experiment-specific subset selection, alternate test variants and presentation scripts. The repository includes [BANKING77 reports and figures](reliability/results/) for Valen-Decision-1.0 and 1.5 at 0.8B, 2B and 4B. Model checkpoints and raw predictions are not bundled.
+
+仓库收录了 Valen-Decision-1.0 和 1.5 在 0.8B、2B、4B 三种规模上的 [BANKING77 报告和图表](reliability/results/)，不包含模型权重和逐题原始预测。

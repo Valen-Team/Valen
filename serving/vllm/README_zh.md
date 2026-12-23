@@ -6,6 +6,8 @@
 
 Linux x86-64、NVIDIA GPU、兼容的 CUDA 驱动，以及安装 NVIDIA Container Toolkit 的 Docker。已有 vLLM Python 环境时，也可以直接在该环境中安装插件。
 
+此处的 Docker 示例和预构建镜像使用 vLLM 0.33.0。若已有 vLLM 0.35.0 环境，请从 Valen 的 `main` 分支构建插件，以包含[模型运行器兼容性修复](https://github.com/Valen-Team/Valen/pull/55)。
+
 ## 构建部署包
 
 获取 [Valen 源码](https://github.com/Valen-Team/Valen)，在仓库根目录构建 wheel 和部署包。将 `serving-kit/vllm/` 与完整模型目录复制到 GPU 服务器。
