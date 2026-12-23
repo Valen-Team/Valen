@@ -62,7 +62,6 @@ class TestEngine(unittest.TestCase):
             pack_valen_layout,
             pool_features,
         )
-        from valen_vllm._vllm_compat import valen_pooling_task
         from vllm.pooling_params import PoolingParams
         from vllm.v1.pool.metadata import PoolingMetadata, PoolingStates
 
@@ -76,12 +75,13 @@ class TestEngine(unittest.TestCase):
             },
         )
         pooler = self.pooler_cls(head)
+        (task,) = pooler.get_supported_tasks()
         layouts = [
             pack_valen_layout(n, 3, [ValenQuestion((3, 5), ((5, 8),), n - 1)])
             for n in (12, 15)
         ]
         params = [
-            PoolingParams(task=valen_pooling_task(), extra_kwargs={"valen_layout": layout})
+            PoolingParams(task=task, extra_kwargs={"valen_layout": layout})
             for layout in layouts
         ]
         metadata = PoolingMetadata(
@@ -144,7 +144,7 @@ class TestEngine(unittest.TestCase):
 
         from fastapi import FastAPI
         from fastapi.testclient import TestClient
-        from valen_vllm._vllm_compat import valen_pooling_task
+        from valen_vllm.configuration import ValenQwenConfig
         from vllm.plugins.endpoint_plugins.interface import attach_endpoint_plugins
 
         from test_endpoints import decisions_payload, systemone_payload
@@ -160,7 +160,9 @@ class TestEngine(unittest.TestCase):
             return {"object": "list", "data": [{"id": "valen"}]}
 
         app.openapi()  # Plugin replacement must also invalidate cached OpenAPI.
-        attach_endpoint_plugins(app, (valen_pooling_task(),))
+        (task,) = self.pooler_cls(None).get_supported_tasks()
+        with patch("vllm.envs.VLLM_PLUGINS", ["valen"]):
+            attach_endpoint_plugins(app, (task,))
         routes = [
             r
             for r in app.routes
@@ -175,27 +177,36 @@ class TestEngine(unittest.TestCase):
         )
         self.assertEqual(len(app.state.endpoint_plugins), 1)
 
+        model = os.environ["VALEN_TEST_MODEL"]
+
         class Engine:
             model_config = SimpleNamespace(
-                hf_config=SimpleNamespace(
-                    model_type="valen_qwen", valen_max_length=8192
-                ),
-                tokenizer=os.environ["VALEN_TEST_MODEL"],
+                model=model,
+                revision=None,
+                hf_config=ValenQwenConfig.from_pretrained(model),
+                tokenizer=model,
                 tokenizer_revision=None,
                 max_model_len=8192,
             )
 
-            async def encode(self, prompt, params, request_id):
+            async def encode(engine, prompt, params, request_id):
+                self.assertEqual(params.task, task)
+                self.assertIn("valen_layout", params.extra_kwargs)
                 yield SimpleNamespace(
                     outputs=SimpleNamespace(data=torch.tensor([2, 0, 1, 0, 0, 1, 2])),
                     prompt_token_ids=prompt["prompt_token_ids"],
                 )
 
+        handlers = ("serving_classification", "serving_pooling", "serving_scores")
+        for name in handlers:
+            setattr(app.state, name, object())
         asyncio.run(
             app.state.endpoint_plugins[0].init_state(
                 Engine(), app.state, SimpleNamespace(served_model_name=["valen"])
             )
         )
+        for name in handlers:
+            self.assertEqual(getattr(app.state, name) is None, task == "classify")
         client = TestClient(app)
         for temperature in (0.5, 1.0, 2.0):
             old = client.post(

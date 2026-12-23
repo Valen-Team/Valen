@@ -73,6 +73,10 @@ class ValenEndpointPlugin:
         from vllm.pooling_params import PoolingParams
 
         config = engine_client.model_config
+        pooling_task = valen_pooling_task()
+        if pooling_task == "classify":
+            # Only Valen's routes build the layout required by the pooler.
+            state.serving_classification = state.serving_pooling = state.serving_scores = None
         tokenizer = AutoTokenizer.from_pretrained(
             config.tokenizer,
             revision=config.tokenizer_revision,
@@ -139,7 +143,7 @@ class ValenEndpointPlugin:
             if images:
                 prompt["multi_modal_data"] = {"image": images}
             params = PoolingParams(
-                task=valen_pooling_task(),
+                task=pooling_task,
                 skip_reading_prefix_cache=True,
                 extra_kwargs={"valen_layout": layout},
             )
