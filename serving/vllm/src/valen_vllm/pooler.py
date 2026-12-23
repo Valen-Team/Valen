@@ -3,6 +3,7 @@
 import torch
 from vllm.model_executor.layers.pooler import Pooler, PoolingParamsUpdate
 
+from valen_vllm._vllm_compat import valen_pooling_task
 from valen_vllm.head import parse_valen_layout, pool_features
 
 
@@ -30,7 +31,7 @@ class ValenPooler(Pooler):
         return torch.cat(parts)
 
     def get_supported_tasks(self):
-        return {"plugin"}
+        return {valen_pooling_task()}
 
     def get_pooling_updates(self, task):
         return PoolingParamsUpdate(requires_token_ids=True)

@@ -195,3 +195,115 @@ class TestContract(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 read_image(SimpleNamespace(url=url))
+
+
+class TestVllmCompatibility(unittest.TestCase):
+    def test_required_tasks_supports_v033_and_v035(self):
+        self.assertIn("plugin", ValenEndpointPlugin.required_tasks)
+        self.assertIn("classify", ValenEndpointPlugin.required_tasks)
+
+    def test_supports_v1_model_runner_detection(self):
+        import sys
+        from unittest.mock import patch
+
+        from valen_vllm._vllm_compat import supports_v1_model_runner
+
+        fake_v033 = SimpleNamespace(
+            envs=SimpleNamespace(environment_variables={"VLLM_USE_V2_MODEL_RUNNER": object()})
+        )
+        fake_v035 = SimpleNamespace(envs=SimpleNamespace(environment_variables={}))
+        with patch.dict(
+            sys.modules, {"vllm": fake_v033, "vllm.envs": fake_v033.envs}
+        ):
+            self.assertTrue(supports_v1_model_runner())
+        with patch.dict(
+            sys.modules, {"vllm": fake_v035, "vllm.envs": fake_v035.envs}
+        ):
+            self.assertFalse(supports_v1_model_runner())
+
+    def test_valen_pooling_task_matches_runtime(self):
+        import sys
+        from unittest.mock import patch
+
+        from valen_vllm._vllm_compat import valen_pooling_task
+
+        fake_envs_v033 = SimpleNamespace(
+            environment_variables={"VLLM_USE_V2_MODEL_RUNNER": object()}
+        )
+        fake_envs_v035 = SimpleNamespace(environment_variables={})
+        fake_gpu_no_plugin = SimpleNamespace(
+            _SUPPORTED_TASKS=frozenset({"classify", "embed"})
+        )
+        fake_gpu_with_plugin = SimpleNamespace(
+            _SUPPORTED_TASKS=frozenset({"classify", "embed", "plugin"})
+        )
+        fake_platform = SimpleNamespace(
+            current_platform=SimpleNamespace(
+                uses_standalone_cpu_model_runner=lambda: False
+            )
+        )
+        fake_vllm_v033 = SimpleNamespace(envs=fake_envs_v033)
+        fake_vllm_v035 = SimpleNamespace(envs=fake_envs_v035)
+
+        with patch.dict(
+            sys.modules,
+            {
+                "vllm": fake_vllm_v033,
+                "vllm.envs": fake_envs_v033,
+                "vllm.platforms": fake_platform,
+                "vllm.v1.worker.gpu.pool.pooling_runner": fake_gpu_no_plugin,
+            },
+        ), patch.dict(os.environ, {"VLLM_USE_V2_MODEL_RUNNER": "0"}):
+            self.assertEqual(valen_pooling_task(), "plugin")
+
+        with patch.dict(
+            sys.modules,
+            {
+                "vllm": fake_vllm_v035,
+                "vllm.envs": fake_envs_v035,
+                "vllm.platforms": fake_platform,
+                "vllm.v1.worker.gpu.pool.pooling_runner": fake_gpu_no_plugin,
+            },
+        ), patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(valen_pooling_task(), "classify")
+
+        with patch.dict(
+            sys.modules,
+            {
+                "vllm": fake_vllm_v035,
+                "vllm.envs": fake_envs_v035,
+                "vllm.platforms": fake_platform,
+                "vllm.v1.worker.gpu.pool.pooling_runner": fake_gpu_with_plugin,
+            },
+        ), patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(valen_pooling_task(), "plugin")
+
+    def test_launch_server_runner_env(self):
+        import sys
+        from unittest.mock import patch
+
+        from valen_vllm import launch_server
+
+        with patch(
+            "valen_vllm._vllm_compat.supports_v1_model_runner", return_value=True
+        ), patch("valen_vllm.register"), patch("os.execvp"), patch.dict(
+            os.environ, {}, clear=True
+        ), patch.object(sys, "argv", ["launch_server"]):
+            launch_server.main()
+            self.assertEqual(os.environ.get("VLLM_USE_V2_MODEL_RUNNER"), "0")
+
+        with patch(
+            "valen_vllm._vllm_compat.supports_v1_model_runner", return_value=False
+        ), patch("valen_vllm.register"), patch("os.execvp"), patch.dict(
+            os.environ, {"VLLM_USE_V2_MODEL_RUNNER": "0"}, clear=True
+        ), patch.object(sys, "argv", ["launch_server"]):
+            launch_server.main()
+            self.assertNotIn("VLLM_USE_V2_MODEL_RUNNER", os.environ)
+
+        with patch(
+            "valen_vllm._vllm_compat.supports_v1_model_runner", return_value=False
+        ), patch("valen_vllm.register"), patch("os.execvp"), patch.dict(
+            os.environ, {"VLLM_USE_V2_MODEL_RUNNER": "1"}, clear=True
+        ), patch.object(sys, "argv", ["launch_server"]):
+            launch_server.main()
+            self.assertEqual(os.environ.get("VLLM_USE_V2_MODEL_RUNNER"), "1")

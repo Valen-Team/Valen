@@ -18,8 +18,13 @@ def main():
     args, extra = parser.parse_known_args()
     plugins = os.environ.get("VLLM_PLUGINS", "valen").split(",")
     os.environ["VLLM_PLUGINS"] = ",".join(dict.fromkeys([*plugins, "valen"]))
-    os.environ["VLLM_USE_V2_MODEL_RUNNER"] = "0"
     from valen_vllm import register
+    from valen_vllm._vllm_compat import supports_v1_model_runner
+
+    if supports_v1_model_runner():
+        os.environ.setdefault("VLLM_USE_V2_MODEL_RUNNER", "0")
+    elif os.environ.get("VLLM_USE_V2_MODEL_RUNNER") == "0":
+        os.environ.pop("VLLM_USE_V2_MODEL_RUNNER", None)
 
     register()
     command = [

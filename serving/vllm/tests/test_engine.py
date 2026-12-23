@@ -62,6 +62,7 @@ class TestEngine(unittest.TestCase):
             pack_valen_layout,
             pool_features,
         )
+        from valen_vllm._vllm_compat import valen_pooling_task
         from vllm.pooling_params import PoolingParams
         from vllm.v1.pool.metadata import PoolingMetadata, PoolingStates
 
@@ -80,7 +81,7 @@ class TestEngine(unittest.TestCase):
             for n in (12, 15)
         ]
         params = [
-            PoolingParams(task="plugin", extra_kwargs={"valen_layout": layout})
+            PoolingParams(task=valen_pooling_task(), extra_kwargs={"valen_layout": layout})
             for layout in layouts
         ]
         metadata = PoolingMetadata(
@@ -143,6 +144,7 @@ class TestEngine(unittest.TestCase):
 
         from fastapi import FastAPI
         from fastapi.testclient import TestClient
+        from valen_vllm._vllm_compat import valen_pooling_task
         from vllm.plugins.endpoint_plugins.interface import attach_endpoint_plugins
 
         from test_endpoints import decisions_payload, systemone_payload
@@ -158,7 +160,7 @@ class TestEngine(unittest.TestCase):
             return {"object": "list", "data": [{"id": "valen"}]}
 
         app.openapi()  # Plugin replacement must also invalidate cached OpenAPI.
-        attach_endpoint_plugins(app, ("plugin",))
+        attach_endpoint_plugins(app, (valen_pooling_task(),))
         routes = [
             r
             for r in app.routes
