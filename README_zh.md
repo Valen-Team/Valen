@@ -30,6 +30,12 @@
   Valen Team 的更多项目：<a href="https://github.com/Valen-Team/Roller/blob/main/README_zh-CN.md">Roller</a>，面向多模型、多 Harness 的 Agent 轨迹采集框架 · <a href="https://github.com/Valen-Team/open-skydive/blob/main/README.zh-CN.md">Open Skydive</a>，支持语音、OCR 与视觉引导的可打断桌面 Agent
 </p>
 
+<div align="center">
+
+🚀 **[Follow Valen-Team](https://github.com/Valen-Team)**
+
+</div>
+
 <p align="center">
   <a href="#简介">简介</a> · <a href="#version-selection">版本选择</a> · <a href="#模型下载">模型与数据集</a> · <a href="#api-usage">API 调用</a> · <a href="#快速开始">快速开始</a> · <a href="#onnx-sdk">ONNX 与 SDK</a> · <a href="#演示">演示</a> · <a href="#实验结果">评测结果</a> · <a href="#community-projects">社区项目</a> · <a href="https://valen-team.github.io/zh-Hans/cookbook/api-quickstart/">Cookbook</a>
 </p>

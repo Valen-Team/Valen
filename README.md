@@ -30,6 +30,12 @@
   More from Valen Team: <a href="https://github.com/Valen-Team/Roller">Roller</a>, agent trajectory collection across models and Harnesses · <a href="https://github.com/Valen-Team/open-skydive">Open Skydive</a>, interruptible desktop agent with speech, OCR and visual guidance
 </p>
 
+<div align="center">
+
+🚀 **[Follow Valen-Team](https://github.com/Valen-Team)**
+
+</div>
+
 <p align="center">
   <a href="#introduction">Introduction</a> · <a href="#version-selection">Choose a version</a> · <a href="#model-downloads">Models &amp; datasets</a> · <a href="#api-usage">API usage</a> · <a href="#quick-start">Quick start</a> · <a href="#onnx-sdk">ONNX &amp; SDKs</a> · <a href="#demos">Demos</a> · <a href="#results">Evaluation</a> · <a href="#community-projects">Community</a> · <a href="https://valen-team.github.io/cookbook/api-quickstart/">Cookbook</a>
 </p>
