@@ -569,27 +569,26 @@ python -m evaluation.visualdecisionbench.evaluate \
   <img src="assets/figures/wechat_1116.jpg" alt="Valen 微信讨论群二维码" width="240">
 </p>
 
-### 贡献者
+<a id="贡献者"></a>
+<a href="https://github.com/Valen-Team/Valen/tree/contributor-cards">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Valen-Team/Valen/contributor-cards/contributors-zh-dark.svg">
+    <img src="https://raw.githubusercontent.com/Valen-Team/Valen/contributor-cards/contributors-zh-light.svg" width="1080" alt="Valen 贡献者">
+  </picture>
+</a>
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/Liuziyu77"><img src="https://github.com/Liuziyu77.png?size=128" width="64" height="64" alt="Liuziyu77"><br><sub><b>Liuziyu77</b></sub></a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/yph22"><img src="https://github.com/yph22.png?size=128" width="64" height="64" alt="yph22"><br><sub><b>yph22</b></sub></a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/SYuan03"><img src="https://github.com/SYuan03.png?size=128" width="64" height="64" alt="SYuan03"><br><sub><b>SYuan03</b></sub></a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/dexhunter"><img src="https://github.com/dexhunter.png?size=128" width="64" height="64" alt="dexhunter"><br><sub><b>dexhunter</b></sub></a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/yuhangzang"><img src="https://github.com/yuhangzang.png?size=128" width="64" height="64" alt="yuhangzang"><br><sub><b>yuhangzang</b></sub></a>
-    </td>
-  </tr>
-</table>
+<details>
+<summary>贡献者主页</summary>
+
+[查看最新贡献者名单](https://github.com/Valen-Team/Valen/tree/contributor-cards)
+
+<!-- profiles:start -->
+
+[@Liuziyu77](https://github.com/Liuziyu77) · [@yph22](https://github.com/yph22) · [@SYuan03](https://github.com/SYuan03) · [@dexhunter](https://github.com/dexhunter) · [@yuhangzang](https://github.com/yuhangzang) · [@n24q02m](https://github.com/n24q02m)
+
+<!-- profiles:end -->
+
+</details>
 
 <a id="more-from-valen-team"></a>
 

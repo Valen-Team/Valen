@@ -1,0 +1,57 @@
+name: Contributor cards
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '29 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: contributor-cards
+
+jobs:
+  publish:
+    if: github.repository == 'Valen-Team/Valen' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Load the published cards and avatar cache
+        run: |
+          git init -b contributor-cards out/contributor-cards
+          cd out/contributor-cards
+          git remote add origin "https://github.com/Valen-Team/Valen.git"
+          branch=$(git ls-remote --heads origin refs/heads/contributor-cards)
+          if [[ -n "$branch" ]]; then
+            git fetch --depth=1 origin contributor-cards
+            git merge --ff-only FETCH_HEAD
+          fi
+      - name: Update profiles and render both languages and themes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" != push ]]; then args+=(--refresh); fi
+          node scripts/contributors/generate.mjs "${args[@]}"
+      - name: Publish changed files
+        working-directory: out/contributor-cards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- README.md avatars.json contributors-{en,zh}-{light,dark}.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "Ziyu Liu"
+          git config user.email "113190597+Liuziyu77@users.noreply.github.com"
+          git commit -m "Refresh contributor cards and profiles"
+          git -c credential.helper= -c "credential.https://github.com.helper=!/usr/bin/env gh auth git-credential" push origin HEAD:refs/heads/contributor-cards
