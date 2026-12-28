@@ -53,9 +53,18 @@ class ValenPooler(Pooler):
             offset += length
             layout = (params.extra_kwargs or {}).get("valen_layout")
             if layout is None:
-                # vLLM's memory profiler calls the pooler without request metadata.
+                # vLLM profiling and GPU V2 warmup call the pooler without metadata.
                 token_ids = pooling_metadata.get_prompt_token_ids_cpu()[index]
-                if token_ids.numel() == 0 or torch.any(token_ids != 0):
+                is_zero_profile = token_ids.numel() > 0 and torch.all(token_ids == 0)
+                is_range_warmup = token_ids.numel() > 0 and torch.equal(
+                    token_ids,
+                    torch.arange(
+                        token_ids.numel(),
+                        dtype=token_ids.dtype,
+                        device=token_ids.device,
+                    ),
+                )
+                if not (is_zero_profile or is_range_warmup):
                     raise ValueError(
                         "Valen decisions require /v1/systemone and decision layout metadata"
                     )

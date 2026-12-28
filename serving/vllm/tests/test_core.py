@@ -256,3 +256,72 @@ class TestVllmCompatibility(unittest.TestCase):
                 launch_server.main()
                 execute.assert_called_once()
                 self.assertEqual(os.environ.get(runner), expected)
+
+    def _load_pooler_cls(self):
+        try:
+            from valen_vllm.pooler import ValenPooler
+
+            return ValenPooler
+        except ModuleNotFoundError:
+            pooler_mod = SimpleNamespace(
+                Pooler=torch.nn.Module,
+                PoolingParamsUpdate=lambda **kwargs: SimpleNamespace(**kwargs),
+            )
+            stubs = {
+                "vllm": SimpleNamespace(),
+                "vllm.model_executor": SimpleNamespace(),
+                "vllm.model_executor.layers": SimpleNamespace(pooler=pooler_mod),
+                "vllm.model_executor.layers.pooler": pooler_mod,
+            }
+            with patch.dict(sys.modules, stubs):
+                sys.modules.pop("valen_vllm.pooler", None)
+                try:
+                    from valen_vllm.pooler import ValenPooler
+
+                    return ValenPooler
+                finally:
+                    sys.modules.pop("valen_vllm.pooler", None)
+
+    def test_pooler_allows_profiler_and_warmup_without_layout(self):
+        pooler = self._load_pooler_cls()(head=None)
+
+        def metadata_for(token_ids):
+            n = max(int(token_ids.numel()), 1)
+            cursor = SimpleNamespace(
+                num_scheduled_tokens_cpu=torch.tensor([n]),
+                get_finished_mask=lambda: [True],
+            )
+            return SimpleNamespace(
+                pooling_params=[SimpleNamespace(extra_kwargs=None)],
+                prompt_lens=torch.tensor([n]),
+                get_pooling_cursor=lambda: cursor,
+                get_prompt_token_ids_cpu=lambda: [token_ids],
+            )
+
+        for label, token_ids in [
+            ("all_zeros", torch.zeros(8, dtype=torch.long)),
+            ("single_zero", torch.zeros(1, dtype=torch.long)),
+            ("arange_int64", torch.arange(8, dtype=torch.long)),
+            ("arange_int32", torch.arange(4, dtype=torch.int32)),
+        ]:
+            with self.subTest(valid=label):
+                hidden = torch.randn(token_ids.numel(), 4, dtype=torch.bfloat16)
+                got = pooler(hidden, metadata_for(token_ids))
+                self.assertEqual(len(got), 1)
+                self.assertEqual(got[0].dtype, torch.float32)
+                torch.testing.assert_close(
+                    got[0], torch.zeros(1, dtype=torch.float32), rtol=0, atol=0
+                )
+
+        for label, token_ids in [
+            ("empty", torch.tensor([], dtype=torch.long)),
+            ("arbitrary_nonzero", torch.tensor([1, 5, 9], dtype=torch.long)),
+            ("range_starting_at_one", torch.tensor([1, 2, 3], dtype=torch.long)),
+            ("permuted_range", torch.tensor([0, 2, 1], dtype=torch.long)),
+        ]:
+            with (
+                self.subTest(invalid=label),
+                self.assertRaisesRegex(ValueError, "decision layout metadata"),
+            ):
+                hidden = torch.randn(max(token_ids.numel(), 1), 4, dtype=torch.bfloat16)
+                pooler(hidden, metadata_for(token_ids))
