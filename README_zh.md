@@ -423,7 +423,7 @@ python -m evaluation.visualdecisionbench.evaluate \
     <td width="50%" valign="top" align="center">
       <a href="https://github.com/Valen-Team/Roller/blob/main/README_zh-CN.md"><img src="https://raw.githubusercontent.com/Valen-Team/.github/main/profile/assets/project-roller.svg" width="280" alt="Roller"></a><br>
       <strong><a href="https://github.com/Valen-Team/Roller/blob/main/README_zh-CN.md">Roller →</a></strong><br>
-      并行调度 8 种 Agent 运行时刷 7 大基准，自动评分并一键导出 SFT 与 Hugging Face 训练数据。
+      并行调度 8 种 Agent 运行时刷 10 大基准，自动评分并一键导出 SFT 与 Hugging Face 训练数据。
     </td>
     <td width="50%" valign="top" align="center">
       <a href="https://github.com/Valen-Team/open-skydive/blob/main/README.zh-CN.md"><img src="https://raw.githubusercontent.com/Valen-Team/.github/main/profile/assets/project-skydive.svg" width="280" alt="Open Skydive"></a><br>

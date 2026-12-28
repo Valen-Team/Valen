@@ -423,7 +423,7 @@ Built by researchers and engineers using Valen models and datasets. Open an [iss
     <td width="50%" valign="top" align="center">
       <a href="https://github.com/Valen-Team/Roller"><img src="https://raw.githubusercontent.com/Valen-Team/.github/main/profile/assets/project-roller.svg" width="280" alt="Roller"></a><br>
       <strong><a href="https://github.com/Valen-Team/Roller">Roller →</a></strong><br>
-      Collect trajectories across 8 agent harnesses and 7 benchmarks, grade runs, and export SFT or Hugging Face datasets.
+      Collect trajectories across 8 agent harnesses and 10 benchmarks, grade runs, and export SFT or Hugging Face datasets.
     </td>
     <td width="50%" valign="top" align="center">
       <a href="https://github.com/Valen-Team/open-skydive"><img src="https://raw.githubusercontent.com/Valen-Team/.github/main/profile/assets/project-skydive.svg" width="280" alt="Open Skydive"></a><br>
