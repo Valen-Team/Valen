@@ -10,6 +10,7 @@ Minor versions mark model releases; patch versions mark code or documentation ch
 - `evaluate.py` supports published Hugging Face JevBench releases ([#54](https://github.com/Valen-Team/Valen/issues/54)).
 
 ### Fixed
+- Training submission works with the default Bash on macOS, including when optional mounts and worker variables are empty ([#62](https://github.com/Valen-Team/Valen/issues/62)).
 - `serving/vllm`: support vLLM v0.35.0+ alongside v0.33.0 ([#55](https://github.com/Valen-Team/Valen/pull/55)).
 
 ## [0.4.2] - 2026-11-15
