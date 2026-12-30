@@ -1,0 +1,51 @@
+name: Bug report / 问题反馈
+description: Report a reproducible bug in Valen. / 反馈 Valen 中可复现的故障或异常行为。
+labels: ["needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. For a suspected problem you haven't reproduced, use the change proposal form.
+        To submit a fix, wait for a maintainer to mark the issue `ready for PR`, then comment to claim it and wait for assignment. A `confirmed` bug still needs agreement on the fix.
+
+        请先搜索已有 Issue。仅从代码推测、尚未复现的问题请选择“改动建议”。
+        如想提交修复，请等维护者标记 `ready for PR` 后留言认领，获分配后再提 PR。`confirmed` 仅表示已确认问题，修复范围仍需讨论。
+
+        This report is public. Use sample data. Remove secrets and private data. Do not attach model weights. [Report security or privacy vulnerabilities privately](https://github.com/Valen-Team/Valen/security/advisories/new).
+        这里的内容会公开。请使用示例数据，移除密钥和隐私信息，不要上传模型权重。[安全或隐私漏洞请私下报告](https://github.com/Valen-Team/Valen/security/advisories/new)。
+  - type: input
+    id: version
+    attributes:
+      label: Version and environment / 版本与环境
+      description: Include the Valen version or commit, OS, Python and relevant library versions. / 请提供 Valen 版本或提交哈希、操作系统、Python 和相关依赖版本。
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Affected component / 受影响的模块
+      description: Identify the script, model, evaluation or inference backend involved. / 请注明涉及的脚本、模型、评测或推理后端。
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Minimal reproduction / 最小复现
+      description: Give the steps, command or failing test and minimal sample input. Remove private endpoints. / 提供最少的操作步骤、命令或失败测试及示例输入，请移除内部地址。
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Expected behavior, actual result and impact / 预期、实际结果与影响
+      description: What did you expect, what happened and who is affected? / 预期和实际结果有何差异，影响到谁？
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Evidence / 复现证据
+      description: Include a small excerpt of redacted output, a failed assertion or the exact incorrect result. / 请贴出简短的脱敏输出、失败的断言或实际出错的结果。
+      render: text
+    validations:
+      required: true

@@ -1,6 +1,8 @@
 # Contributing to Valen
 
-This guide is for people and coding agents. Contributions to code, documentation, evaluations and examples are welcome.
+**[Start with an issue](#issue-first).** Before opening a pull request, wait for a maintainer to approve the scope and assign the work to you. This applies to new PRs. PRs already open when the policy takes effect follow the previous process.
+
+Report security or privacy vulnerabilities [privately](SECURITY.md). Keep them out of public issues and PRs.
 
 ## Choose the right repository
 
@@ -8,7 +10,26 @@ This guide is for people and coding agents. Contributions to code, documentation
 - Website documentation and Cookbook: [valen-team.github.io](https://github.com/Valen-Team/valen-team.github.io).
 - SDKs: [Python](https://github.com/Valen-Team/valen-sdk-python), [JavaScript](https://github.com/Valen-Team/valen-sdk-js), or [C++](https://github.com/Valen-Team/valen-sdk-cpp).
 
-For a bug, open an [issue](https://github.com/Valen-Team/Valen/issues) with the expected and actual behavior, steps to reproduce, and relevant versions. For a larger change, discuss the approach in an issue before investing in implementation. For security reports, see [SECURITY.md](SECURITY.md).
+## Issue first
+
+1. **Search [existing issues](https://github.com/Valen-Team/Valen/issues).** Add evidence to a matching report. For a new bug, include the version and environment, minimal steps and sample input, expected and actual results, who is affected and a redacted example of the failure. If you only suspect a problem from reading code, use the change proposal form and ask for help reproducing it.
+2. **Agree on the scope.** A maintainer verifies the bug or reviews the use case and decides what change to accept. This includes model, training, evaluation and inference changes, datasets, benchmarks, performance improvements, refactors, tests, examples and documentation.
+3. **Claim the work.** Once a maintainer marks the issue `ready for PR`, comment with the part you want to take and wait for assignment. If you already claimed a `good first issue`, use that issue. After two days without a PR or an update from the assignee, the work is open to others again.
+4. **Open one focused PR.** Link the approved issue with `Closes #123`. Use `Refs #123` for an agreed part of a larger issue. Keep at most **two PRs awaiting review** at a time unless a maintainer agrees to more.
+
+| Issue label | What happens next |
+| --- | --- |
+| `needs triage` | A maintainer reviews the report or proposal. |
+| `needs reproduction` | Add a minimal example, failing test or redacted output. |
+| `confirmed` | A maintainer verified the bug. Wait for agreement on the fix. |
+| `ready for PR` | A maintainer approved the scope. You can claim the work. |
+| `duplicate` or `wontfix` | Follow the linked issue or the maintainer's decision. |
+
+Typo and broken-link fixes, Dependabot updates and internal maintainer housekeeping can skip the issue step. [Maintainers](REVIEW.md) may close other PRs submitted before approval and invite the author to return once the issue is ready.
+
+### AI-assisted contributions
+
+AI tools are welcome. You are responsible for every line you submit. Read the entire change, reproduce reported bugs yourself and explain how you verified the result. Keep speculative safeguards, unrelated refactors and unnecessary abstractions out of the PR.
 
 ## Make a change
 

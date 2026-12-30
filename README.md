@@ -446,7 +446,9 @@ Built by researchers and engineers using Valen models and datasets. Open an [iss
 
 ## Contributing & Community
 
-Open an [issue](https://github.com/Valen-Team/Valen/issues) to share hard decision cases or benchmark results, or submit a [pull request](https://github.com/Valen-Team/Valen/pulls) for runtimes, datasets, and docs. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+**[Start with an issue](CONTRIBUTING.md#issue-first).** Wait for a maintainer to mark it `ready for PR`, then comment to claim the work and wait for assignment. Keep at most two PRs awaiting review. The guide lists exceptions.
+
+You can also [share hard decision cases or benchmark results](https://github.com/Valen-Team/Valen/issues). Report security or privacy vulnerabilities [privately](SECURITY.md).
 
 Join the [Valen Team Discord](https://discord.gg/TcVX8ks7bw) or get the latest WeChat group QR code on our [Community page](https://valen-team.github.io/community/).
 
