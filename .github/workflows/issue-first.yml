@@ -1,38 +1,41 @@
 name: Issue first
 
 on:
-  pull_request_target:
-    types: [opened, reopened, edited, ready_for_review, unlabeled]
+  workflow_run:
+    workflows: [Backend protocol contract]
+    types: [requested]
+  workflow_dispatch:
+  # Backend CI only runs for certain paths. Recheck all open PRs on a schedule.
+  schedule:
+    - cron: '11,26,41,56 * * * *'
 
 permissions:
   issues: read
   pull-requests: write
 
 concurrency:
-  group: issue-first-${{ github.event.pull_request.number }}
+  group: issue-first
   cancel-in-progress: false
 
 jobs:
   check:
-    if: github.repository == 'Valen-Team/Valen' && github.event.pull_request.user.login != 'dependabot[bot]'
+    if: github.repository == 'Valen-Team/Valen' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      # Privileged event. Only read API data, never check out the PR or run its code.
+      # Use only live API data. Never check out a PR or consume CI artifacts or caches.
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const { owner, repo } = context.repo
-            const number = context.issue.number
-            const pull = { owner, repo, pull_number: number }
-            const thread = { owner, repo, issue_number: number }
             const project = `${owner}/${repo}`
             const { pulls, issues } = github.rest
 
-            async function problem() {
+            async function problem(pull) {
               const { data: pr } = await pulls.get(pull)
               // Only PRs opened after the issue-first policy took effect (#58).
               if (pr.state !== 'open' || pr.created_at < '2026-12-30T12:07:09Z') return
+              if (pr.user.login === 'dependabot[bot]') return
               if (pr.labels.some(label => label.name === 'issue-exempt')) return
 
               const body = (pr.body || '').replace(/<!--[\s\S]*?(?:-->|$)/g, '')
@@ -69,19 +72,33 @@ jobs:
                 return `Issue ${ref} is not assigned to the PR author.`
             }
 
-            const reason = await problem()
-            if (!reason) return
-            const marker = '<!-- issue-first -->'
-            const body = [
-              marker,
-              `Thanks for contributing! We're closing this PR for now. ${reason}`,
-              `Please [find or open an issue](https://github.com/${project}/issues) and wait for a maintainer to approve the scope, add \`ready for PR\` and assign it to you. Link it in the PR description with \`Closes #123\` or \`Refs #123\`, then reopen this PR.`,
-              `For a [listed exception](https://github.com/${project}/blob/main/CONTRIBUTING.md#issue-first), ask a maintainer to add \`issue-exempt\` before reopening.`
-            ].join('\n\n')
-            const comments = await github.paginate(issues.listComments, { ...thread, per_page: 100 })
-            const prior = comments.find(c => c.user?.login === 'github-actions[bot]' && c.body?.startsWith(marker))
-            if (!prior) await issues.createComment({ ...thread, body })
-            else if (prior.body !== body) await issues.updateComment({ owner, repo, comment_id: prior.id, body })
+            async function check(number) {
+              const pull = { owner, repo, pull_number: number }
+              const thread = { owner, repo, issue_number: number }
+              const reason = await problem(pull)
+              if (!reason) return
+              const marker = '<!-- issue-first -->'
+              const body = [
+                marker,
+                `Thanks for contributing! We're closing this PR for now. ${reason}`,
+                `Please [find or open an issue](https://github.com/${project}/issues) and wait for a maintainer to approve the scope, add \`ready for PR\` and assign it to you. Link it in the PR description with \`Closes #123\` or \`Refs #123\`, then reopen this PR.`,
+                `For a [listed exception](https://github.com/${project}/blob/main/CONTRIBUTING.md#issue-first), ask a maintainer to add \`issue-exempt\` before reopening.`
+              ].join('\n\n')
+              const comments = await github.paginate(issues.listComments, { ...thread, per_page: 100 })
+              const prior = comments.find(c => c.user?.login === 'github-actions[bot]' && c.body?.startsWith(marker))
+              if (!prior) await issues.createComment({ ...thread, body })
+              else if (prior.body !== body) await issues.updateComment({ owner, repo, comment_id: prior.id, body })
 
-            // A maintainer or the author may have corrected the PR while we were commenting.
-            if (await problem() === reason) await pulls.update({ ...pull, state: 'closed' })
+              // A maintainer or the author may have corrected the PR while we were commenting.
+              if (await problem(pull) === reason) await pulls.update({ ...pull, state: 'closed' })
+            }
+
+            // Fork runs can lack PR numbers. Each run covers the full open list.
+            const open = await github.paginate(pulls.list, { owner, repo, state: 'open', per_page: 100 })
+            for (const { number } of open) {
+              try {
+                await check(number)
+              } catch (error) {
+                core.setFailed(`Could not check PR #${number}: ${error.message}`)
+              }
+            }
