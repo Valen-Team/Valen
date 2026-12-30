@@ -1,0 +1,31 @@
+name: Change proposal / 改动建议
+description: Propose a feature, model, benchmark, runtime, refactor or test, or discuss a suspected problem. / 提议功能、模型、基准、推理适配、重构或测试，或讨论待复现的问题。
+labels: ["needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. To contribute a change, wait for a maintainer to mark the issue `ready for PR`, then comment to claim it and wait for assignment.
+        请先搜索已有 Issue。如想提交改动，请等维护者标记 `ready for PR` 后留言认领，获分配后再提 PR。
+
+        This proposal is public. Remove secrets and private data. [Report security or privacy vulnerabilities privately](https://github.com/Valen-Team/Valen/security/advisories/new).
+        这里的内容会公开。请移除密钥和隐私数据。[安全或隐私漏洞请私下报告](https://github.com/Valen-Team/Valen/security/advisories/new)。
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case / 场景与问题
+      description: Who is affected and how? If you suspect a bug from reading the code, link the relevant lines and say what remains unverified. / 谁会受到什么影响？如仅从代码推测有问题，请附代码链接并说明哪些情况尚未验证。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Desired outcome and verification / 预期结果与验证方法
+      description: What should change and how could we check it? For a suspected bug, suggest a way to reproduce it. / 期望改变什么，如何验收？如果是待确认的问题，请说明可以怎样尝试复现。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or context / 替代方案或补充背景
+      description: Optional. Workarounds you use today or related references. / 选填。当前替代方案或参考链接。

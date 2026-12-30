@@ -446,7 +446,9 @@ python -m evaluation.visualdecisionbench.evaluate \
 
 ## 参与贡献与交流
 
-欢迎在 [Issues](https://github.com/Valen-Team/Valen/issues) 分享有挑战的决策样例与实验结果，或提交 [Pull Requests](https://github.com/Valen-Team/Valen/pulls) 贡献推理适配、数据集与文档。详见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [SECURITY.md](SECURITY.md)。
+**[先提 Issue](CONTRIBUTING.md#issue-first)。** 请等维护者标记 `ready for PR` 后留言认领，获分配后再提 PR。每人同时待审的 PR 最多两个，例外情况见贡献指南。
+
+也欢迎在 [Issues](https://github.com/Valen-Team/Valen/issues) 分享有挑战的决策样例与实验结果。安全或隐私漏洞请[私下报告](SECURITY.md)。
 
 欢迎加入 [Valen Team Discord](https://discord.gg/TcVX8ks7bw)，或前往[社区与微信群页面](https://valen-team.github.io/zh-Hans/community/)获取最新微信交流群二维码。
 
