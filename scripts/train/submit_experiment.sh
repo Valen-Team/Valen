@@ -9,13 +9,13 @@ VALEN_LOG_DIR="$VALEN_EXPERIMENT_ROOT/jobs/$VALEN_NAME"
 mkdir -p "$VALEN_LOG_DIR"
 "$RJOB_BIN" submit --name="$VALEN_NAME" --gpu="$VALEN_GPUS" --cpu="$((VALEN_GPUS * 8))" --memory="$((VALEN_GPUS * 32768))" \
   --charged-group="$RJOB_CHARGED_GROUP" --namespace="$RJOB_NAMESPACE" \
-  --private-machine="$RJOB_PRIVATE_MACHINE" "${VALEN_MOUNT_ARGS[@]}" \
+  --private-machine="$RJOB_PRIVATE_MACHINE" ${VALEN_MOUNT_ARGS[@]+"${VALEN_MOUNT_ARGS[@]}"} \
   --image="$RJOB_IMAGE" \
   --restart-policy=never --auto-restart=false -P 1 --host-network=false \
   -e VALEN_GPUS="$VALEN_GPUS" \
   -e VALEN_EXPERIMENT_ROOT="$VALEN_EXPERIMENT_ROOT" \
   -e VALEN_CODE_ROOT="${VALEN_CODE_ROOT:-$VALEN_ROOT}" \
-  "${VALEN_WORKER_ENV[@]}" \
+  ${VALEN_WORKER_ENV[@]+"${VALEN_WORKER_ENV[@]}"} \
   -- bash "$VALEN_ROOT/scripts/train/experiment_entry.sh" "$VALEN_LOG_DIR" "$@" \
   2>&1 | tee "$VALEN_LOG_DIR/submit.log"
 VALEN_ID="$(awk '/created rjob_name:/ {print $NF}' "$VALEN_LOG_DIR/submit.log" | tail -n 1)"
