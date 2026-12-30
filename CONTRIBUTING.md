@@ -25,7 +25,7 @@ Report security or privacy vulnerabilities [privately](SECURITY.md). Keep them o
 | `ready for PR` | A maintainer approved the scope. You can claim the work. |
 | `duplicate` or `wontfix` | Follow the linked issue or the maintainer's decision. |
 
-When you open, reopen or edit a PR, GitHub Actions checks the description for an open issue in this repository marked `ready for PR` and assigned to you. If none qualifies, it comments with the reason and closes the PR. After approval, update the description and reopen the same PR.
+GitHub Actions checks open PRs on a 15-minute schedule and whenever the backend protocol check is requested. Each PR description must link to an open issue in this repository marked `ready for PR` and assigned to the PR author. If none qualifies, the bot explains why and closes the PR. After approval, update the description and reopen the same PR.
 
 Dependabot updates are exempt. For a typo, broken link or internal maintainer task, explain the exception and ask a maintainer to add `issue-exempt` to the PR before reopening it.
 
