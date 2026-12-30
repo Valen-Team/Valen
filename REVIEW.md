@@ -14,6 +14,6 @@ Apply the [issue-first policy](CONTRIBUTING.md#issue-first) and its exceptions t
 - If the author has two other PRs awaiting review, ask them to finish one first unless a maintainer agreed to more.
 - Check the reproduction or use case and the author's verification, including any generated code. Compare the reported checks with the [local checks](CONTRIBUTING.md#local-checks) relevant to the change.
 
-### Suggested reply when closing a premature PR
+### Automatic closures
 
-> Thanks for contributing! Please open or link an issue with a minimal reproduction or use case. We're closing this PR for now. Once a maintainer marks the issue `ready for PR` and assigns the work to you, you're welcome to reopen it.
+The workflow explains missing or ineligible issues before closing the PR. Check the proposed scope and the two-PR limit manually. For a typo, a broken link or internal maintainer housekeeping, add `issue-exempt` to the PR and reopen it. A claim in the PR description cannot grant an exemption.

@@ -1,0 +1,87 @@
+name: Issue first
+
+on:
+  pull_request_target:
+    types: [opened, reopened, edited, ready_for_review, unlabeled]
+
+permissions:
+  issues: read
+  pull-requests: write
+
+concurrency:
+  group: issue-first-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'Valen-Team/Valen' && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      # Privileged event. Only read API data, never check out the PR or run its code.
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const number = context.issue.number
+            const pull = { owner, repo, pull_number: number }
+            const thread = { owner, repo, issue_number: number }
+            const project = `${owner}/${repo}`
+            const { pulls, issues } = github.rest
+
+            async function problem() {
+              const { data: pr } = await pulls.get(pull)
+              // Only PRs opened after the issue-first policy took effect (#58).
+              if (pr.state !== 'open' || pr.created_at < '2026-12-30T12:07:09Z') return
+              if (pr.labels.some(label => label.name === 'issue-exempt')) return
+
+              const body = (pr.body || '').replace(/<!--[\s\S]*?(?:-->|$)/g, '')
+              const links = /\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?|refs?)\b:?\s*(?:https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/|(?:([\w.-]+\/[\w.-]+))?#)([1-9]\d{0,8})\b/gi
+              const ids = new Set()
+              for (const [, url, qualified, id] of body.matchAll(links)) {
+                if ((url || qualified || project).toLowerCase() === project.toLowerCase()) ids.add(Number(id))
+              }
+              if (!ids.size) return 'The description is missing a link to an approved issue in this repository.'
+
+              // Bound API calls by the author's approved work, not the number of links in a PR.
+              if (ids.size > 1) {
+                const approved = await github.paginate(issues.listForRepo, {
+                  owner, repo, state: 'open', assignee: pr.user.login, labels: 'ready for PR', per_page: 100
+                })
+                if (approved.some(issue => !issue.pull_request && ids.has(issue.number))) return
+                return 'None of the linked issues are open, marked `ready for PR` and assigned to the PR author.'
+              }
+
+              const [issue_number] = ids
+              const ref = '`#' + issue_number + '`'
+              let issue
+              try {
+                issue = (await issues.get({ owner, repo, issue_number })).data
+              } catch (error) {
+                if (error.status !== 404) throw error
+                return `Issue ${ref} was not found.`
+              }
+              if (issue.pull_request) return `${ref} is a pull request.`
+              if (issue.state !== 'open') return `Issue ${ref} is closed.`
+              if (!issue.labels.some(label => label.name === 'ready for PR'))
+                return `Issue ${ref} needs the \`ready for PR\` label.`
+              if (!issue.assignees.some(user => user.id === pr.user.id))
+                return `Issue ${ref} is not assigned to the PR author.`
+            }
+
+            const reason = await problem()
+            if (!reason) return
+            const marker = '<!-- issue-first -->'
+            const body = [
+              marker,
+              `Thanks for contributing! We're closing this PR for now. ${reason}`,
+              `Please [find or open an issue](https://github.com/${project}/issues) and wait for a maintainer to approve the scope, add \`ready for PR\` and assign it to you. Link it in the PR description with \`Closes #123\` or \`Refs #123\`, then reopen this PR.`,
+              `For a [listed exception](https://github.com/${project}/blob/main/CONTRIBUTING.md#issue-first), ask a maintainer to add \`issue-exempt\` before reopening.`
+            ].join('\n\n')
+            const comments = await github.paginate(issues.listComments, { ...thread, per_page: 100 })
+            const prior = comments.find(c => c.user?.login === 'github-actions[bot]' && c.body?.startsWith(marker))
+            if (!prior) await issues.createComment({ ...thread, body })
+            else if (prior.body !== body) await issues.updateComment({ owner, repo, comment_id: prior.id, body })
+
+            // A maintainer or the author may have corrected the PR while we were commenting.
+            if (await problem() === reason) await pulls.update({ ...pull, state: 'closed' })
