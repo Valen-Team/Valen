@@ -25,7 +25,9 @@ Report security or privacy vulnerabilities [privately](SECURITY.md). Keep them o
 | `ready for PR` | A maintainer approved the scope. You can claim the work. |
 | `duplicate` or `wontfix` | Follow the linked issue or the maintainer's decision. |
 
-Typo and broken-link fixes, Dependabot updates and internal maintainer housekeeping can skip the issue step. [Maintainers](REVIEW.md) may close other PRs submitted before approval and invite the author to return once the issue is ready.
+When you open, reopen or edit a PR, GitHub Actions checks the description for an open issue in this repository marked `ready for PR` and assigned to you. If none qualifies, it comments with the reason and closes the PR. After approval, update the description and reopen the same PR.
+
+Dependabot updates are exempt. For a typo, broken link or internal maintainer task, explain the exception and ask a maintainer to add `issue-exempt` to the PR before reopening it.
 
 ### AI-assisted contributions
 

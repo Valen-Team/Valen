@@ -3,8 +3,10 @@
 
 ## [Approved issue / 已获批准的 Issue](https://github.com/Valen-Team/Valen/blob/main/CONTRIBUTING.md#issue-first)
 
-<!-- Wait for a maintainer to mark the issue ready for PR and assign the work to you. Use Refs #123 for part of a larger issue. If a listed exception applies, replace the line below with the reason.
-请等维护者标记 ready for PR 并将任务分配给你。仅完成部分任务时请用 Refs #123。符合指南中的例外时，请将下行替换为豁免原因。 -->
+<!-- Link an open issue marked ready for PR and assigned to you. Use Refs #123 for an agreed partial fix.
+Otherwise the bot comments and closes this PR. For an exception, ask a maintainer to add issue-exempt before reopening.
+请关联带有 ready for PR 标签且已分配给你的开放 Issue。只完成部分任务时请用 Refs #123。
+未通过检查时，机器人会留言并关闭 PR。如需豁免，请等维护者添加 issue-exempt 标签后再重开。 -->
 Closes #<!-- issue number / 编号 -->
 
 ## What changed and why / 改动与原因
