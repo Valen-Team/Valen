@@ -426,8 +426,8 @@ Built by researchers and engineers using Valen models and datasets. Open an [iss
       Collect trajectories across 8 agent harnesses and 10 benchmarks, grade runs, and export SFT or Hugging Face datasets.
     </td>
     <td width="50%" valign="top" align="center">
-      <a href="https://github.com/Valen-Team/open-skydive"><img src="https://raw.githubusercontent.com/Valen-Team/.github/main/profile/assets/project-skydive.svg" width="280" alt="Open Skydive"></a><br>
-      <strong><a href="https://github.com/Valen-Team/open-skydive">Open Skydive →</a></strong><br>
+      <a href="https://github.com/Valen-Team/valen-skydive"><img src="https://raw.githubusercontent.com/Valen-Team/.github/main/profile/assets/project-skydive.svg" width="280" alt="Valen Skydive"></a><br>
+      <strong><a href="https://github.com/Valen-Team/valen-skydive">Valen Skydive →</a></strong><br>
       See Valen-Decision 4B in action as the second-brain click verifier inside our interruptible desktop AI assistant.
     </td>
   </tr>

@@ -426,8 +426,8 @@ python -m evaluation.visualdecisionbench.evaluate \
       并行调度 8 种 Agent 运行时刷 10 大基准，自动评分并一键导出 SFT 与 Hugging Face 训练数据。
     </td>
     <td width="50%" valign="top" align="center">
-      <a href="https://github.com/Valen-Team/open-skydive/blob/main/README.zh-CN.md"><img src="https://raw.githubusercontent.com/Valen-Team/.github/main/profile/assets/project-skydive.svg" width="280" alt="Open Skydive"></a><br>
-      <strong><a href="https://github.com/Valen-Team/open-skydive/blob/main/README.zh-CN.md">Open Skydive →</a></strong><br>
+      <a href="https://github.com/Valen-Team/valen-skydive/blob/main/README.zh-CN.md"><img src="https://raw.githubusercontent.com/Valen-Team/.github/main/profile/assets/project-skydive.svg" width="280" alt="Valen Skydive"></a><br>
+      <strong><a href="https://github.com/Valen-Team/valen-skydive/blob/main/README.zh-CN.md">Valen Skydive →</a></strong><br>
       看看 Valen-Decision 4B 如何在我们的开源桌面助手里担任“第二大脑”，独立复核每一次点击。
     </td>
   </tr>
