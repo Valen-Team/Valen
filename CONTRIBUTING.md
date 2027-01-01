@@ -11,7 +11,7 @@
 ## Choose the right repository
 
 - Model, training, evaluation and inference code: this repository.
-- Website documentation and Cookbook: [valen-team.github.io](https://github.com/Valen-Team/valen-team.github.io).
+- Product guides and Cookbook pages live in [docs/site](docs/README.md). The [website repository](https://github.com/Valen-Team/valen-team.github.io) owns the layout, downloadable examples and published results.
 - SDKs: [Python](https://github.com/Valen-Team/valen-sdk-python), [JavaScript](https://github.com/Valen-Team/valen-sdk-js), or [C++](https://github.com/Valen-Team/valen-sdk-cpp).
 
 ## Issue first

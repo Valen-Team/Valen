@@ -1,6 +1,12 @@
-# Documentation moved / 文档已迁移
+# Valen documentation / Valen 文档
 
-User documentation is maintained only on the [website](https://valen-team.github.io/docs/) and [Cookbook](https://valen-team.github.io/cookbook/). 用户文档统一在[官网](https://valen-team.github.io/zh-Hans/docs/)与 [Cookbook](https://valen-team.github.io/zh-Hans/cookbook/)维护。
+Edit the product guides and Cookbook in [English](site/en/index.md) and [Simplified Chinese](site/zh-Hans/index.md). Keep corresponding pages and examples in sync. The [website repository](https://github.com/Valen-Team/valen-team.github.io) maintains the layout, downloadable examples and recorded results.
+
+请在这里维护产品文档和 Cookbook 的[英文版](site/en/index.md)与[简体中文版](site/zh-Hans/index.md)，同步更新对应页面和示例。官网仓库负责页面排版、可下载的示例和运行结果。
+
+## Published links / 线上链接
+
+[Documentation](https://valen-team.github.io/docs/) · [Cookbook](https://valen-team.github.io/cookbook/) · [中文文档](https://valen-team.github.io/zh-Hans/docs/) · [中文 Cookbook](https://valen-team.github.io/zh-Hans/cookbook/)
 
 | Old file / 旧文件 | English | 简体中文 |
 | --- | --- | --- |
