@@ -1,9 +1,7 @@
-# Cookbook moved
+# Valen Cookbook
 
-Complete, tested tutorials are maintained at the [official Cookbook](https://valen-team.github.io/cookbook/) ([中文](https://valen-team.github.io/zh-Hans/cookbook/)).
+[English](https://valen-team.github.io/valen/cookbook/) · [简体中文](https://valen-team.github.io/zh-Hans/valen/cookbook/)
 
-See the [migration map](https://valen-team.github.io/cookbook/migration/) for the former notebooks. Shared media remains in `assets/cookbook/`. Historical GitHub notebook URLs cannot be redirected by the website.
+Edit the [English](../docs/site/en/cookbook/) and [Chinese](../docs/site/zh-Hans/cookbook/) guides together. The website hosts the [downloadable examples](https://github.com/Valen-Team/valen-team.github.io/tree/main/static/cookbook/code).
 
-Calibrated ticket routing: [English](https://valen-team.github.io/cookbook/calibrated-routing/) · [中文](https://valen-team.github.io/zh-Hans/cookbook/calibrated-routing/).
-
-When no option fits: [English](https://valen-team.github.io/cookbook/unknown-categories/) · [中文](https://valen-team.github.io/zh-Hans/cookbook/unknown-categories/).
+请同步维护[英文](../docs/site/en/cookbook/)和[中文](../docs/site/zh-Hans/cookbook/)指南。可下载的示例代码由官网仓库维护。

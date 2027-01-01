@@ -16,7 +16,7 @@ existing checkpoint parameter names. Released complete models save Mixer/shared_
 历史 `question` 模式保留原有分词序列和 Score 的等级独立分支。
 `shared_state` 模式使用一个共享序列，各题读取自身区间和 Decision；Score 的全部
 等级在同一序列中一起评分。四种头的参数结构保持一致，详见
-[共享 state 训练](https://valen-team.github.io/zh-Hans/docs/valen/qwen-shared-state/)。
+[共享 state 训练](https://valen-team.github.io/zh-Hans/valen/docs/models/how-it-works/)。
 
 Candidate rows share parameters and never mix inside the head. This does not make
 the full Qwen model invariant to option order: causal backbone states already depend
@@ -40,4 +40,4 @@ normalization or projection, so RLCD policy/reference updates remain valid.
 }
 ```
 
-This snippet is an architecture contract for head implementers, not a full training recipe. Saved complete-model settings take precedence over generic fallbacks; incompatible signatures are rejected. See [training methods](https://valen-team.github.io/docs/valen/training/) and [configuration](https://valen-team.github.io/docs/valen/configuration/).
+This snippet is an architecture contract for head implementers, not a full training recipe. Saved complete-model settings take precedence over generic fallbacks; incompatible signatures are rejected. See [training methods](https://valen-team.github.io/valen/docs/training/) and [configuration](https://valen-team.github.io/valen/docs/training/#config).

@@ -168,7 +168,7 @@ print(result["answers"][0]["probability"])
 `base_model_path` 指向原始官方 `{parent["base"]["repo"]}` 权重，本目录中的加载器会核对基座 SHA-256。
 省略该参数时使用配置记录的仓库及固定 revision；离线环境需提前缓存该版本。
 默认 shared_state，也支持 `model.predict(..., execution="question")`；视频采样 16 帧。
-两种协议均支持本地图片和视频；媒体用法见 https://valen-team.github.io/docs/valen/quickstart/。
+本地图片和视频路径由 `media_root` 解析。System One 使用 `image_url` 和 `video_url`，Decisions 使用 `input_image` 和 `input_video`。
 内部使用 `PeftModel.from_pretrained(backbone.language_model, .../lora)` 加载语言 LoRA，随后恢复 Mixer 和视觉 merger。
 适配器不会被融合。`is_trainable=True` 可启用 LoRA、Mixer 和视觉 merger 的梯度。
 

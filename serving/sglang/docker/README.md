@@ -211,4 +211,4 @@ print(response.json()["answers"])
 
 Full Valen Qwen3.5 Mixer checkpoints, `shared_state` execution, one GPU, TP=PP=1. Text and images support predicate, choice, and score questions: choice has 1–255 candidates; score has 2–255 ordered levels. Valen-Decision-1.5 checkpoints also answer bbox questions, which locate a described object in one input image. For video, extract frames and submit them as image inputs.
 
-See [SystemOne](https://valen-team.github.io/docs/valen/api/systemone/) and [Decisions](https://valen-team.github.io/docs/valen/api/decisions/) for question and answer structures.
+See [SystemOne (OpenAPI)](https://valen-team.github.io/openapi.json) and [Decisions](https://valen-team.github.io/valen/docs/api/) for question and answer structures.

@@ -107,7 +107,7 @@ python -m valen.calibrate audit \
 
 This checks aggregate ECE, accuracy, NLL/Brier means, coverage/risk counts and AURC, then regenerates CSV/SVG artifacts. It verifies internal arithmetic, not the authenticity of model inputs. The underlying replay script and source hashes support the separate provenance audit.
 
-Fit parameters for your own workflow using the [ticket-routing example](https://valen-team.github.io/cookbook/calibrated-routing/). Do not apply the historical 77-way artifact to unrelated candidate sets, prompts or backends. The [website evidence page](https://valen-team.github.io/docs/valen/reliability/) is generated from these reports, including regressions and accept-nothing policies.
+Fit parameters for your own workflow using the [ticket-routing example](https://valen-team.github.io/valen/cookbook/adapt/). Do not apply the historical 77-way artifact to unrelated candidate sets, prompts or backends. The [website evidence page](https://valen-team.github.io/valen/docs/evaluation/#reliability-title) is generated from these reports, including regressions and accept-nothing policies.
 
 Source dataset: [BANKING77, PolyAI](https://github.com/PolyAI-LDN/task-specific-datasets/tree/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data), CC-BY-4.0. The standard-library v1 protocol is mirrored in JevalKit's `jevalkit/reliability.py`; update and test both copies together.
 
