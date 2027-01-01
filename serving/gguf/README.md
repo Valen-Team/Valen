@@ -1,6 +1,6 @@
 # Valen GGUF runtime
 
-The Valen GGUF runtime is a patched llama.cpp `llama-server` that answers Valen decision requests with candidate probabilities and boxes. User instructions: [English](https://valen-team.github.io/docs/valen/gguf/) · [中文](https://valen-team.github.io/zh-Hans/docs/valen/gguf/).
+The Valen GGUF runtime is a patched llama.cpp `llama-server` that answers Valen decision requests with candidate probabilities and boxes. Runtime selection: [English](https://valen-team.github.io/valen/docs/deploy/) · [中文](https://valen-team.github.io/zh-Hans/valen/docs/deploy/).
 
 | Runtime | Release | Models |
 | --- | --- | --- |

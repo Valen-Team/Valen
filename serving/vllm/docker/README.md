@@ -211,4 +211,4 @@ Full Valen Qwen3.5 Mixer checkpoints, `shared_state` execution, one GPU, TP=PP=1
 
 Each request supports up to 16 images, each up to 24 MiB encoded and 32 megapixels.
 
-See [SystemOne](https://valen-team.github.io/docs/valen/api/systemone/) and [Decisions](https://valen-team.github.io/docs/valen/api/decisions/) for question and answer structures.
+See [SystemOne (OpenAPI)](https://valen-team.github.io/openapi.json) and [Decisions](https://valen-team.github.io/valen/docs/api/) for question and answer structures.

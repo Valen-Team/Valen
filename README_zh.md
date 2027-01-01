@@ -23,10 +23,10 @@
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong> ·
-  <a href="https://valen-team.github.io/zh-Hans/">在线体验</a> ·
+  <a href="https://valen-team.github.io/zh-Hans/valen/">在线体验</a> ·
   <a href="https://arxiv.org/abs/2612.19976">技术报告</a> ·
-  <a href="https://valen-team.github.io/zh-Hans/docs/">完整文档</a> ·
-  <a href="https://valen-team.github.io/zh-Hans/cookbook/api-quickstart/">Cookbook</a> ·
+  <a href="https://valen-team.github.io/zh-Hans/valen/docs/">完整文档</a> ·
+  <a href="https://valen-team.github.io/zh-Hans/valen/cookbook/inference/">Cookbook</a> ·
   <a href="https://github.com/Valen-Team">by Valen Team ↗</a>
 </p>
 
@@ -105,7 +105,7 @@
 
 - **Decision Index 0.4.1 公开视觉榜第 1 / 83**（**82.8**），计入私有测试集的视觉总分第 5（2026 年 11 月 11 日榜单）——由 **Valen-Decision-1.5-27B** 取得。
 - 在 [VisualDecisionBench](https://huggingface.co/datasets/Valen-Team/VisualDecisionBench)-Image 取得 **89.9**，TypedDecisions **79.4**，JevAltBench **95.2**，Procedural Typed Decisions **97.2**，ZhDecisionBench **91.9**。
-- **开箱可用的概率分流**：在候选项中加入“都不适用”，并用验证集校准阈值后，可将低置信度与越界请求自动转人工——在 200 条英文工单实测中，越界请求被错误自动放行的数量从 **8 条降至 1 条**（[可靠性分析](https://valen-team.github.io/zh-Hans/docs/valen/reliability/) · [分流实战 Cookbook](https://valen-team.github.io/zh-Hans/cookbook/unknown-categories/) · [在线试用 →](https://valen-team.github.io/zh-Hans/?example=ticket)）。
+- **开箱可用的概率分流**：在候选项中加入“都不适用”，并用验证集校准阈值后，可将低置信度与越界请求自动转人工——在 200 条英文工单实测中，越界请求被错误自动放行的数量从 **8 条降至 1 条**（[可靠性分析](https://valen-team.github.io/zh-Hans/valen/docs/evaluation/#reliability-title) · [分流实战 Cookbook](https://valen-team.github.io/zh-Hans/valen/cookbook/routing/#unknown) · [在线试用 →](https://valen-team.github.io/zh-Hans/valen/?example=ticket)）。
 
 Valen-Decision-1.5 全部五个尺寸均已收录至 [Papers with Code · Typed Decisions](https://paperswithcode.co/benchmark/typed-decisions?task=decision-making)：
 
@@ -116,7 +116,7 @@ Valen-Decision-1.5 全部五个尺寸均已收录至 [Papers with Code · Typed 
   <a href="assets/figures/evaluation-20261108/valen-decision-1.5-27b.png"><img src="assets/figures/evaluation-20261108/valen-decision-1.5-27b.png" alt="Valen-Decision-1.5-27B 在八项评测中与主流决策模型的对比结果。" width="100%"></a>
 </p>
 
-查看 0.8B–27B [各尺寸详细成绩](https://valen-team.github.io/zh-Hans/docs/valen/decision-index/)。
+查看 0.8B–27B [各尺寸详细成绩](https://valen-team.github.io/zh-Hans/valen/docs/evaluation/#jev-decision-index)。
 
 <details>
 <summary>Valen-Decision-1.0 评测结果（0.8B / 2B / 4B）</summary>
@@ -140,7 +140,7 @@ Valen-Decision-1.5 全部五个尺寸均已收录至 [Papers with Code · Typed 
 
 ## 模型与数据集
 
-首次上手可直接通过[网页演示](https://valen-team.github.io/zh-Hans/)或免费 API 试用，也可先看[版本选择指南](https://valen-team.github.io/zh-Hans/docs/valen/choosing/)。
+首次上手可直接通过[网页演示](https://valen-team.github.io/zh-Hans/valen/)或免费 API 试用，也可先看[版本选择指南](https://valen-team.github.io/zh-Hans/valen/docs/models/)。
 
 | Valen-Decision-1.5 | 原生权重 / Transformers | ONNX Runtime | GGUF / llama.cpp |
 | --- | --- | --- | --- |
@@ -257,7 +257,7 @@ print(ans["bbox"], ans["point"], ans["confidence"])
 # [0.2828, 0.2748, 0.8247, 0.7727] [0.5537, 0.5238] 0.9027
 ```
 
-需要批量调用或更高额度，请邮件联系 [liuziyu77@sjtu.edu.cn](mailto:liuziyu77@sjtu.edu.cn) 说明用途与预计调用量；获批后将接口切换为 `https://llm-proxy.openxxlab.com/v1/decisions` 并传入 `Authorization: Bearer $VALEN_API_KEY`。详见 [API 文档](https://valen-team.github.io/zh-Hans/docs/valen/api/)、[bbox 问题指南](https://valen-team.github.io/zh-Hans/docs/valen/bbox/) 与 [数据处理说明](https://valen-team.github.io/zh-Hans/docs/valen/api/data-handling/)。
+需要批量调用或更高额度，请邮件联系 [liuziyu77@sjtu.edu.cn](mailto:liuziyu77@sjtu.edu.cn) 说明用途与预计调用量；获批后将接口切换为 `https://llm-proxy.openxxlab.com/v1/decisions` 并传入 `Authorization: Bearer $VALEN_API_KEY`。详见 [API 文档](https://valen-team.github.io/zh-Hans/valen/docs/api/)、[bbox 问题指南](https://valen-team.github.io/zh-Hans/valen/docs/locate/) 与 [数据处理说明](https://valen-team.github.io/zh-Hans/valen/docs/api/#data-handling)。
 
 </details>
 
@@ -284,16 +284,16 @@ with Valen.local("Valen-Team/Valen-Decision-1.5-0.8B-ONNX", variant="fp32") as c
     print(result.by_name("change_address").probability)
 ```
 
-可选 `q8-mlp` 降低内存、`cuda-fp16` 启用 CUDA、`web-portable` 跑在浏览器 WebGPU，或用 [`Valen.llm()`](https://valen-team.github.io/zh-Hans/docs/valen/onnx/#与大模型对比) 在同一套问题上与 GPT / Claude / Gemini 直接对比效果与延迟。
+可选 `q8-mlp` 降低内存、`cuda-fp16` 启用 CUDA、`web-portable` 跑在浏览器 WebGPU，或用 [`Valen.llm()`](https://valen-team.github.io/zh-Hans/valen/docs/local/#compare-with-an-llm) 在同一套问题上与 GPT / Claude / Gemini 直接对比效果与延迟。
 
 ### 3. 按场景选择部署、评测与微调路径
 
 | 使用场景 | 推荐入口 |
 | --- | --- |
 | **多语言 SDK 与工作流** | [Python SDK](https://github.com/Valen-Team/valen-sdk-python) · [JS / TS SDK（Node 与 WebGPU）](https://github.com/Valen-Team/valen-sdk-js) · [C++ 集成](https://github.com/Valen-Team/valen-sdk-cpp) · [n8n / LangChain / Coze](https://github.com/Valen-Team/valen-integrations/blob/main/README_zh.md) |
-| **本地 CPU / GGUF 服务** | [Valen 补丁版 llama.cpp 与 Ollama 指南](https://valen-team.github.io/zh-Hans/docs/valen/gguf/) |
+| **本地 CPU / GGUF 服务** | [GGUF 运行指南](serving/gguf/README.md) |
 | **GPU HTTP 服务** | [SGLang 镜像与插件](serving/sglang/README_zh.md) · [vLLM 镜像与插件](serving/vllm/README_zh.md) |
-| **原生 PyTorch 与微调** | [Transformers 指南](https://valen-team.github.io/zh-Hans/docs/valen/quickstart/) · [SFT / LoRA 与 RLCD 训练](https://valen-team.github.io/zh-Hans/docs/valen/training/) · [领域微调实战](https://valen-team.github.io/zh-Hans/cookbook/domain-finetuning/) |
+| **原生 PyTorch 与微调** | [Transformers 指南](#transformers-原生推理) · [SFT / LoRA 与 RLCD 训练](https://valen-team.github.io/zh-Hans/valen/docs/training/) · [领域微调实战](https://valen-team.github.io/zh-Hans/valen/cookbook/adapt/#training) |
 | **编程 Agent Skill** | `claude plugin marketplace add Valen-Team/skills && claude plugin install valen@valen-team` · `npx skills add Valen-Team/skills --skill valen` |
 
 <details>
@@ -337,7 +337,7 @@ print(answer["answers"])
 
 #### SGLang 与 vLLM GPU 服务
 
-两者均通过 Valen 原生决策头与定位头暴露 `/v1/decisions` 与 `/v1/systemone`（[SGLang 文档](https://valen-team.github.io/zh-Hans/docs/valen/sglang-image/) · [vLLM 文档](https://valen-team.github.io/zh-Hans/docs/valen/vllm-image/)）。
+两者均通过 Valen 原生决策头与定位头暴露 `/v1/decisions` 与 `/v1/systemone`（[SGLang 文档](https://valen-team.github.io/zh-Hans/valen/docs/deploy/backends/#sglang) · [vLLM 文档](https://valen-team.github.io/zh-Hans/valen/docs/deploy/backends/#vllm)）。
 
 ```bash
 # SGLang（Linux x86-64，支持 FlashAttention-3 的 NVIDIA GPU）
@@ -377,7 +377,7 @@ python -m evaluation.visualdecisionbench.evaluate \
 
 - **2026-12-12** — 发布 [Valen-Decision-1.5 技术报告](https://arxiv.org/abs/2612.19976)（[PDF](https://arxiv.org/pdf/2612.19976) · [HF Daily Paper](https://huggingface.co/papers/2612.19976)），系统介绍分块双向注意力双头架构、0.8B–27B 缩放规律、概率校准与视觉定位评测。
 - **2026-11-10** — 发布全尺寸（0.8B–27B）Valen-Decision-1.5 GGUF 与 [GGUF 运行时 0.2.0](https://github.com/Valen-Team/Valen/releases/tag/gguf-runtime-v0.2.0)，在补丁版 llama.cpp 上支持图像输入与 `bbox` 定位。
-- **2026-11-09** — 发布 [Valen-Decision-1.5](https://valen-team.github.io/zh-Hans/news/valen-decision-1.5/)（0.8B–27B），采纳 [#40](https://github.com/Valen-Team/Valen/issues/40) 建议适配 [Base Labs](https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models) 分块双向注意力，一次前向同时输出决策概率与定位框。
+- **2026-11-09** — 发布 [Valen-Decision-1.5](https://valen-team.github.io/zh-Hans/blog/valen-decision-1.5/)（0.8B–27B），采纳 [#40](https://github.com/Valen-Team/Valen/issues/40) 建议适配 [Base Labs](https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models) 分块双向注意力，一次前向同时输出决策概率与定位框。
 - **2026-10-29** — [Python SDK](https://github.com/Valen-Team/valen-sdk-python/blob/main/README_zh.md#与大模型对比) 新增 `Valen.llm()`；发布 [Valen agent skill](https://github.com/Valen-Team/skills)、[`llms.txt`](https://valen-team.github.io/zh-Hans/llms.txt) 与 [OpenAPI 规格](https://valen-team.github.io/openapi.json)；[JevalKit](https://github.com/Valen-Team/JevalKit) 新增主流大模型对比基线。
 
 <details>
@@ -385,7 +385,7 @@ python -m evaluation.visualdecisionbench.evaluate \
 
 - **2026-10-26** — 发布 Valen-Decision-1.0 F32/Q8_0 GGUF 及补丁版 llama.cpp / Ollama 方案。
 - **2026-10-25** — 发布 0.8B / 2B / 4B 模块化 ONNX 模型与 Python、JS/TS、C++ SDK。
-- **2026-10-21** — [官网聊天演示](https://valen-team.github.io/zh-Hans/)、[中英文文档](https://valen-team.github.io/zh-Hans/docs/)与免 Key 免费 API 上线。
+- **2026-10-21** — [官网聊天演示](https://valen-team.github.io/zh-Hans/valen/)、[中英文文档](https://valen-team.github.io/zh-Hans/valen/docs/)与免 Key 免费 API 上线。
 
 完整版本记录见 [CHANGELOG.md](CHANGELOG.md)。
 

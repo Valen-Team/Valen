@@ -211,4 +211,4 @@ print(response.json()["answers"])
 
 每请求最多 16 张图片，每张编码后不超过 24 MiB、3200 万像素。
 
-问题与答案结构见 [SystemOne](https://valen-team.github.io/zh-Hans/docs/valen/api/systemone/) 和 [Decisions](https://valen-team.github.io/zh-Hans/docs/valen/api/decisions/)。
+问题与答案结构见 [SystemOne (OpenAPI)](https://valen-team.github.io/openapi.json) 和 [Decisions](https://valen-team.github.io/zh-Hans/valen/docs/api/)。

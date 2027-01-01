@@ -23,10 +23,10 @@
 
 <p align="center">
   <strong>English</strong> · <a href="README_zh.md">简体中文</a> ·
-  <a href="https://valen-team.github.io/">Web Demo</a> ·
+  <a href="https://valen-team.github.io/valen/">Web Demo</a> ·
   <a href="https://arxiv.org/abs/2612.19976">Technical Report</a> ·
-  <a href="https://valen-team.github.io/docs/">Docs</a> ·
-  <a href="https://valen-team.github.io/cookbook/api-quickstart/">Cookbook</a> ·
+  <a href="https://valen-team.github.io/valen/docs/">Docs</a> ·
+  <a href="https://valen-team.github.io/valen/cookbook/inference/">Cookbook</a> ·
   <a href="https://github.com/Valen-Team">by Valen Team ↗</a>
 </p>
 
@@ -105,7 +105,7 @@ Evaluated with [JevalKit](https://github.com/Valen-Team/JevalKit) and tracked on
 
 - **#1 of 83** on the Decision Index 0.4.1 public Vision track (**82.8**) and **#5** on the full Vision track including private sets (11 Nov 2026 snapshot) with **Valen-Decision-1.5-27B**.
 - **89.9** on [VisualDecisionBench](https://huggingface.co/datasets/Valen-Team/VisualDecisionBench)-Image, **79.4** on TypedDecisions, **95.2** on JevAltBench, **97.2** on Procedural Typed Decisions, and **91.9** on ZhDecisionBench.
-- **Calibrated routing out of the box**: pair probabilities with a "none of these" option to escalate uncertain or out-of-scope cases to humans—in a 200-ticket English benchmark, automatic acceptance of out-of-scope requests dropped from **8 to 1** ([reliability analysis](https://valen-team.github.io/docs/valen/reliability/) · [routing cookbook](https://valen-team.github.io/cookbook/unknown-categories/) · [try live →](https://valen-team.github.io/?example=ticket)).
+- **Calibrated routing out of the box**: pair probabilities with a "none of these" option to escalate uncertain or out-of-scope cases to humans—in a 200-ticket English benchmark, automatic acceptance of out-of-scope requests dropped from **8 to 1** ([reliability analysis](https://valen-team.github.io/valen/docs/evaluation/#reliability-title) · [routing cookbook](https://valen-team.github.io/valen/cookbook/routing/#unknown) · [try live →](https://valen-team.github.io/valen/?example=ticket)).
 
 All five Valen-Decision-1.5 checkpoints on [Papers with Code · Typed Decisions](https://paperswithcode.co/benchmark/typed-decisions?task=decision-making):
 
@@ -116,7 +116,7 @@ All five Valen-Decision-1.5 checkpoints on [Papers with Code · Typed Decisions]
   <a href="assets/figures/evaluation-20261108/valen-decision-1.5-27b.png"><img src="assets/figures/evaluation-20261108/valen-decision-1.5-27b.png" alt="Valen-Decision-1.5-27B against WeMM-JEV-27B, Xing-VL2.0-Decision, Pplx-Decider, vLLM-SR d3-turbo and Amos 1 Large across eight benchmarks." width="100%"></a>
 </p>
 
-See [per-size results](https://valen-team.github.io/docs/valen/decision-index/) across 0.8B–27B.
+See [per-size results](https://valen-team.github.io/valen/docs/evaluation/#jev-decision-index) across 0.8B–27B.
 
 <details>
 <summary>Valen-Decision-1.0 evaluation results (0.8B / 2B / 4B)</summary>
@@ -140,7 +140,7 @@ See [per-size results](https://valen-team.github.io/docs/valen/decision-index/) 
 
 ## Models & Datasets
 
-New to Valen? Try the [web demo](https://valen-team.github.io/) or free API before downloading weights, or check [which version to choose](https://valen-team.github.io/docs/valen/choosing/).
+New to Valen? Try the [web demo](https://valen-team.github.io/valen/) or free API before downloading weights, or check [which version to choose](https://valen-team.github.io/valen/docs/models/).
 
 | Valen-Decision-1.5 | Native / Transformers | ONNX Runtime | GGUF / llama.cpp |
 | --- | --- | --- | --- |
@@ -257,7 +257,7 @@ print(ans["bbox"], ans["point"], ans["confidence"])
 # [0.2828, 0.2748, 0.8247, 0.7727] [0.5537, 0.5238] 0.9027
 ```
 
-For batch workloads or higher quotas, email [liuziyu77@sjtu.edu.cn](mailto:liuziyu77@sjtu.edu.cn) with your use case and expected volume. Once approved, switch to `https://llm-proxy.openxxlab.com/v1/decisions` with `Authorization: Bearer $VALEN_API_KEY`. See [API reference](https://valen-team.github.io/docs/valen/api/), [bbox docs](https://valen-team.github.io/docs/valen/bbox/), and [data handling](https://valen-team.github.io/docs/valen/api/data-handling/).
+For batch workloads or higher quotas, email [liuziyu77@sjtu.edu.cn](mailto:liuziyu77@sjtu.edu.cn) with your use case and expected volume. Once approved, switch to `https://llm-proxy.openxxlab.com/v1/decisions` with `Authorization: Bearer $VALEN_API_KEY`. See [API reference](https://valen-team.github.io/valen/docs/api/), [bbox docs](https://valen-team.github.io/valen/docs/locate/), and [data handling](https://valen-team.github.io/valen/docs/api/#data-handling).
 
 </details>
 
@@ -284,16 +284,16 @@ with Valen.local("Valen-Team/Valen-Decision-1.5-0.8B-ONNX", variant="fp32") as c
     print(result.by_name("change_address").probability)
 ```
 
-Use `q8-mlp` for lower memory, `cuda-fp16` for CUDA, `web-portable` for browser WebGPU, and [`Valen.llm()`](https://valen-team.github.io/docs/valen/onnx/#compare-with-an-llm) to benchmark GPT, Claude, or Gemini on the exact same questions.
+Use `q8-mlp` for lower memory, `cuda-fp16` for CUDA, `web-portable` for browser WebGPU, and [`Valen.llm()`](https://valen-team.github.io/valen/docs/local/#compare-with-an-llm) to benchmark GPT, Claude, or Gemini on the exact same questions.
 
 ### 3. Deploy, evaluate, or fine-tune anywhere
 
 | Target | Starting point |
 | --- | --- |
 | **SDKs & workflow plugins** | [Python SDK](https://github.com/Valen-Team/valen-sdk-python) · [JS / TS SDK (Node & WebGPU)](https://github.com/Valen-Team/valen-sdk-js) · [C++ integration](https://github.com/Valen-Team/valen-sdk-cpp) · [n8n / LangChain / Coze](https://github.com/Valen-Team/valen-integrations) |
-| **Local CPU / GGUF server** | [Valen-patched llama.cpp & Ollama guide](https://valen-team.github.io/docs/valen/gguf/) |
+| **Local CPU / GGUF server** | [GGUF runtime guide](serving/gguf/README.md) |
 | **GPU HTTP serving** | [SGLang image & plugin](serving/sglang/README.md) · [vLLM image & plugin](serving/vllm/README.md) |
-| **Native PyTorch & training** | [Transformers guide](https://valen-team.github.io/docs/valen/quickstart/) · [SFT / LoRA & RLCD training](https://valen-team.github.io/docs/valen/training/) · [Domain fine-tuning cookbook](https://valen-team.github.io/cookbook/domain-finetuning/) |
+| **Native PyTorch & training** | [Transformers guide](#transformers) · [SFT / LoRA & RLCD training](https://valen-team.github.io/valen/docs/training/) · [Domain fine-tuning cookbook](https://valen-team.github.io/valen/cookbook/adapt/#training) |
 | **Coding agent skill** | `claude plugin marketplace add Valen-Team/skills && claude plugin install valen@valen-team` · `npx skills add Valen-Team/skills --skill valen` |
 
 <details>
@@ -337,7 +337,7 @@ print(answer["answers"])
 
 #### SGLang & vLLM GPU HTTP servers
 
-Both expose `/v1/decisions` and `/v1/systemone` with native decision and bbox heads ([SGLang docs](https://valen-team.github.io/docs/valen/sglang-image/) · [vLLM docs](https://valen-team.github.io/docs/valen/vllm-image/)).
+Both expose `/v1/decisions` and `/v1/systemone` with native decision and bbox heads ([SGLang docs](https://valen-team.github.io/valen/docs/deploy/backends/#sglang) · [vLLM docs](https://valen-team.github.io/valen/docs/deploy/backends/#vllm)).
 
 ```bash
 # SGLang (Linux x86-64, NVIDIA GPU with FlashAttention-3 support)
@@ -377,7 +377,7 @@ python -m evaluation.visualdecisionbench.evaluate \
 
 - **2026-12-12** — Published the [Valen-Decision-1.5 Technical Report](https://arxiv.org/abs/2612.19976) ([PDF](https://arxiv.org/pdf/2612.19976) · [HF Daily Paper](https://huggingface.co/papers/2612.19976)), detailing block-bidirectional dual-head architecture, 0.8B–27B scaling, calibration, and visual grounding.
 - **2026-11-10** — Released Valen-Decision-1.5 GGUFs (0.8B–27B) with [GGUF runtime 0.2.0](https://github.com/Valen-Team/Valen/releases/tag/gguf-runtime-v0.2.0), adding image input and `bbox` support on Valen-patched llama.cpp.
-- **2026-11-09** — Released [Valen-Decision-1.5](https://valen-team.github.io/news/valen-decision-1.5/) (0.8B to 27B) with dual heads for decision probabilities and bounding boxes in one forward pass, adapting block-bidirectional attention from [Base Labs](https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models) following [#40](https://github.com/Valen-Team/Valen/issues/40).
+- **2026-11-09** — Released [Valen-Decision-1.5](https://valen-team.github.io/blog/valen-decision-1.5/) (0.8B to 27B) with dual heads for decision probabilities and bounding boxes in one forward pass, adapting block-bidirectional attention from [Base Labs](https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models) following [#40](https://github.com/Valen-Team/Valen/issues/40).
 - **2026-10-29** — Added `Valen.llm()` in the [Python SDK](https://github.com/Valen-Team/valen-sdk-python#compare-with-an-llm), shipped the [Valen agent skill](https://github.com/Valen-Team/skills) with [`llms.txt`](https://valen-team.github.io/llms.txt) and [OpenAPI spec](https://valen-team.github.io/openapi.json), and added LLM baselines to [JevalKit](https://github.com/Valen-Team/JevalKit).
 
 <details>
@@ -385,7 +385,7 @@ python -m evaluation.visualdecisionbench.evaluate \
 
 - **2026-10-26** — Qualified F32/Q8_0 GGUFs released for Valen-Decision-1.0 with Valen-patched llama.cpp and Ollama.
 - **2026-10-25** — Modular ONNX models (0.8B / 2B / 4B) and Python, JS/TS, and C++ SDKs released.
-- **2026-10-21** — [Web demo](https://valen-team.github.io/), [bilingual documentation](https://valen-team.github.io/docs/), and free no-key decision API launched.
+- **2026-10-21** — [Web demo](https://valen-team.github.io/valen/), [bilingual documentation](https://valen-team.github.io/valen/docs/), and free no-key decision API launched.
 
 Full history in [CHANGELOG.md](CHANGELOG.md).
 

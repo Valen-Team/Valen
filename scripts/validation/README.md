@@ -1,6 +1,6 @@
 # Backend validation tooling
 
-Complete application tutorials live only in the [official Cookbook](https://valen-team.github.io/cookbook/) ([简体中文](https://valen-team.github.io/zh-Hans/cookbook/)). The [version manifest](https://valen-team.github.io/cookbook/versions.json), [capability matrix](https://valen-team.github.io/cookbook/capabilities.json), [performance and limits](https://valen-team.github.io/cookbook/validation/) and [migration map](https://valen-team.github.io/cookbook/migration/) are shared references. API docs own protocols/fields/errors/minimal calls; deployment docs own installation/startup/backend configuration; Cookbook owns complete workflows.
+See the [Cookbook](https://valen-team.github.io/valen/cookbook/) ([中文](https://valen-team.github.io/zh-Hans/valen/cookbook/)) for workflows. Check the [version manifest](https://valen-team.github.io/cookbook/versions.json), [capability matrix](https://valen-team.github.io/cookbook/capabilities.json) and [performance data](https://valen-team.github.io/cookbook/validation/performance.json) when reproducing results.
 
 ## Fast checks: no models
 
@@ -49,7 +49,7 @@ Execute the canonical Cookbook scripts from the website repository. Preserve std
 
 ## Reproducible latency and RSS
 
-`benchmark_backends.py` takes a JSON config with existing server commands, environment overrides, model provenance, input paths, media budgets and runtime versions. The exact P1 config is downloadable with the [performance evidence](https://valen-team.github.io/cookbook/validation/). Its paths record the original cluster caches; substitute your established paths when reproducing elsewhere.
+`benchmark_backends.py` takes a JSON config with existing server commands, environment overrides, model provenance, input paths, media budgets and runtime versions. Download the [P1 benchmark configuration](https://valen-team.github.io/cookbook/validation/benchmark-config.json). Its paths record the original cluster caches; substitute your established paths when reproducing elsewhere.
 
 ```sh
 python scripts/validation/benchmark_backends.py \

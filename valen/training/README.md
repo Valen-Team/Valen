@@ -69,8 +69,8 @@ Brier 辅助项默认开启，设 `brier_weight=0` 可关闭该辅助项。
 
 ## Implementation ownership / 实现维护边界
 
-This file retains objective formulas and internal invariants beside the implementation. User training methods, commands and configuration are maintained only in [website training docs](https://valen-team.github.io/docs/valen/training/) and the [complete domain Cookbook](https://valen-team.github.io/cookbook/domain-finetuning/).
+This file retains objective formulas and internal invariants beside the implementation. See the [training guide](https://valen-team.github.io/valen/docs/training/) and the [domain fine-tuning example](https://valen-team.github.io/valen/cookbook/adapt/#training).
 
 开发者应核对 `runner.py` 的归一化、执行单元及显式梯度同步，`checkpoint.py` 的原子权重写入、配置写入顺序和每 rank RNG/游标恢复，以及 `sft.py` / `rlcd.py` 的 loss/state_dict。共享 state 的 token 计数不包含 padding、反向或参考策略额外前向。Checkpoint 保存可训练参数的完整值，冻结参数依赖原基座；恢复参数集合与 world_size 是加载器不变量。
 
-[保存与恢复参考](https://valen-team.github.io/zh-Hans/docs/valen/checkpoints/) · [配置参考](https://valen-team.github.io/zh-Hans/docs/valen/configuration/)；本页不再维护用户教程副本。
+[保存与恢复参考](https://valen-team.github.io/zh-Hans/valen/docs/training/checkpoints/) · [配置参考](https://valen-team.github.io/zh-Hans/valen/docs/training/#config)；本页不再维护用户教程副本。
