@@ -4,9 +4,13 @@ Apply the [issue-first policy](CONTRIBUTING.md#issue-first) and its exceptions t
 
 ## Triage an issue
 
-1. Start reports and proposals at `needs triage`. If a report lacks evidence, ask for a minimal reproduction and use `needs reproduction`.
-2. Once you verify a bug, mark it `bug` and `confirmed`. For proposals, agree on the use case and how to verify the result. Link the original issue for a `duplicate` or explain a `wontfix` decision.
-3. Record the accepted scope before adding `ready for PR`. Remove outdated status labels as the issue progresses. Assign the work to the contributor who claims it. After two days without a PR or an update, make it available again.
+1. Start at `needs triage`. Summarize the user's goal and obstacle. Ask only for missing details. Use `needs reproduction` when you need an example.
+2. Mark verified bugs `bug` and `confirmed`. Link duplicates and explain `wontfix` decisions.
+3. Write down the scope, starting point and acceptance criteria. On approval, replace triage labels with `ready for PR` to list the issue under [available tasks](https://github.com/Valen-Team/Valen/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22ready+for+PR%22). Assign it when claimed. After two days without a PR or update, unassign it. Remove `ready for PR` if deferred. Close completed or superseded tasks with a link.
+
+**分流时**先标 `needs triage`，概括目标和困难，只追问缺失的信息。需要示例时标 `needs reproduction`。已复现的故障标 `bug` 和 `confirmed`，重复问题链接原帖，`wontfix` 说明原因。
+
+**[可认领任务](https://github.com/Valen-Team/Valen/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22ready+for+PR%22)** 写清范围、入手位置和验收方式。获批后将分流标签换成 `ready for PR`，有人认领再分配。两天未提 PR 也未更新进展就解除分配。暂缓时移除 `ready for PR`，已完成或被替代的任务附链接关闭。
 
 ## Review a PR
 

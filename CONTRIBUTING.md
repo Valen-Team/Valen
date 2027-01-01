@@ -1,8 +1,12 @@
 # Contributing to Valen
 
-**[Start with an issue](#issue-first).** Before opening a pull request, wait for a maintainer to approve the scope and assign the work to you. This applies to new PRs. PRs already open when the policy takes effect follow the previous process.
+[Quick feedback](https://github.com/Valen-Team/Valen/issues/new?template=feedback.yml) takes just a few words in English or Chinese. No PR needed. [Report a bug](https://github.com/Valen-Team/Valen/issues/new?template=bug_report.yml) · [Report security or privacy concerns privately](SECURITY.md)
 
-Report security or privacy vulnerabilities [privately](SECURITY.md). Keep them out of public issues and PRs.
+[Browse available tasks](https://github.com/Valen-Team/Valen/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22ready+for+PR%22) or [propose a change](https://github.com/Valen-Team/Valen/issues/new?template=feature_request.yml). Before opening a PR, [start with an issue](#issue-first) and wait for scope approval and assignment.
+
+[快速反馈](https://github.com/Valen-Team/Valen/issues/new?template=feedback.yml)写几句话即可，中英文均可，无需提交 PR。[报告故障](https://github.com/Valen-Team/Valen/issues/new?template=bug_report.yml) · [私下报告安全或隐私问题](SECURITY.md#简体中文)
+
+[查看可认领任务](https://github.com/Valen-Team/Valen/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22ready+for+PR%22)，或[提出改动建议](https://github.com/Valen-Team/Valen/issues/new?template=feature_request.yml)。如要提交 PR，请[先提 Issue](#issue-first)，等维护者批准范围并分配给你。
 
 ## Choose the right repository
 
@@ -12,7 +16,9 @@ Report security or privacy vulnerabilities [privately](SECURITY.md). Keep them o
 
 ## Issue first
 
-1. **Search [existing issues](https://github.com/Valen-Team/Valen/issues).** Add evidence to a matching report. For a new bug, include the version and environment, minimal steps and sample input, expected and actual results, who is affected and a redacted example of the failure. If you only suspect a problem from reading code, use the change proposal form and ask for help reproducing it.
+New PRs follow this process. PRs already open when it took effect follow the previous process.
+
+1. **Find or open an issue.** Search [existing issues](https://github.com/Valen-Team/Valen/issues) first and add to a matching report.
 2. **Agree on the scope.** A maintainer verifies the bug or reviews the use case and decides what change to accept. This includes model, training, evaluation and inference changes, datasets, benchmarks, performance improvements, refactors, tests, examples and documentation.
 3. **Claim the work.** Once a maintainer marks the issue `ready for PR`, comment with the part you want to take and wait for assignment. If you already claimed a `good first issue`, use that issue. After two days without a PR or an update from the assignee, the work is open to others again.
 4. **Open one focused PR.** Link the approved issue with `Closes #123`. Use `Refs #123` for an agreed part of a larger issue. Keep at most **two PRs awaiting review** at a time unless a maintainer agrees to more.
