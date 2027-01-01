@@ -1,0 +1,18 @@
+name: Quick feedback / 快速反馈
+description: A few words about your experience or idea. / 几句话说说使用感受或想法。
+labels: ["needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use sample data. Omit keys, private inputs and model weights. [Report security or privacy concerns privately](https://github.com/Valen-Team/Valen/security/advisories/new).
+
+        内容将公开。请使用示例数据，勿上传密钥、私有输入或模型权重。[安全或隐私问题请私下报告](https://github.com/Valen-Team/Valen/security/advisories/new)。
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What did you try with Valen, and what could work better? / 你用 Valen 做了什么？希望哪里有改进？
+      description: English or Chinese is welcome. No logs or code needed. / 中英文均可，无需日志或代码。
+      placeholder: "Valen routed a refund request to sales. I expected billing. / 退款工单分给了销售，我希望它分给财务。"
+    validations:
+      required: true

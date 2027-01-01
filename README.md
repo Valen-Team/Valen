@@ -446,11 +446,11 @@ Built by researchers and engineers using Valen models and datasets. Open an [iss
 
 ## Contributing & Community
 
-**[Start with an issue](CONTRIBUTING.md#issue-first).** Wait for a maintainer to mark it `ready for PR`, then comment to claim the work and wait for assignment. Keep at most two PRs awaiting review. The guide lists exceptions.
+**[Quick feedback](https://github.com/Valen-Team/Valen/issues/new?template=feedback.yml)** Share a difficult decision, an unexpected prediction or a benchmark result. A few words in English or Chinese are enough.
 
-You can also [share hard decision cases or benchmark results](https://github.com/Valen-Team/Valen/issues). Report security or privacy vulnerabilities [privately](SECURITY.md).
+**Want to contribute?** [Browse available tasks](https://github.com/Valen-Team/Valen/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22ready+for+PR%22) or [propose a change](https://github.com/Valen-Team/Valen/issues/new?template=feature_request.yml). [Claim an issue](CONTRIBUTING.md#issue-first) marked `ready for PR` and wait for assignment before opening a PR.
 
-Join the [Valen Team Discord](https://discord.gg/TcVX8ks7bw) or get the latest WeChat group QR code on our [Community page](https://valen-team.github.io/community/).
+[Report a bug](https://github.com/Valen-Team/Valen/issues/new?template=bug_report.yml) · [Report a security or privacy concern privately](SECURITY.md) · [Discord](https://discord.gg/TcVX8ks7bw) · [WeChat](https://valen-team.github.io/community/)
 
 <a id="contributors"></a>
 <a href="https://github.com/Valen-Team/Valen/tree/contributor-cards">

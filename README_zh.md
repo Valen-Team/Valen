@@ -446,11 +446,11 @@ python -m evaluation.visualdecisionbench.evaluate \
 
 ## 参与贡献与交流
 
-**[先提 Issue](CONTRIBUTING.md#issue-first)。** 请等维护者标记 `ready for PR` 后留言认领，获分配后再提 PR。每人同时待审的 PR 最多两个，例外情况见贡献指南。
+**[快速反馈](https://github.com/Valen-Team/Valen/issues/new?template=feedback.yml)** 欢迎分享难判的样例、意外的预测或评测结果。中英文均可，几句话就够了。
 
-也欢迎在 [Issues](https://github.com/Valen-Team/Valen/issues) 分享有挑战的决策样例与实验结果。安全或隐私漏洞请[私下报告](SECURITY.md)。
+**想参与开发？** [查看可认领任务](https://github.com/Valen-Team/Valen/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22ready+for+PR%22)，或[提出改动建议](https://github.com/Valen-Team/Valen/issues/new?template=feature_request.yml)。请按[贡献指南](CONTRIBUTING.md#issue-first)认领标有 `ready for PR` 的 Issue，等维护者分配给你后再提 PR。
 
-欢迎加入 [Valen Team Discord](https://discord.gg/TcVX8ks7bw)，或前往[社区与微信群页面](https://valen-team.github.io/zh-Hans/community/)获取最新微信交流群二维码。
+[报告故障](https://github.com/Valen-Team/Valen/issues/new?template=bug_report.yml) · [私下报告安全或隐私问题](SECURITY.md#简体中文) · [Discord](https://discord.gg/TcVX8ks7bw) · [微信交流群](https://valen-team.github.io/zh-Hans/community/)
 
 <a id="贡献者"></a>
 <a href="https://github.com/Valen-Team/Valen/tree/contributor-cards">
